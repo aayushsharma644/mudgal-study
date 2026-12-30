@@ -2442,6 +2442,101 @@
 .nb-body[data-nb-theme="dark"] .lc-sidebar__scroll:hover::-webkit-scrollbar-thumb {
     background-color: #414652;
 }
+
+/* Option B: Warm Editorial Classroom Mood (Cohesive Cream + Soft Indigo + Amber Coach Tip) */
+.lc-shell--editorial {
+    background-color: #F7F4EE;
+}
+
+.lc-theater--editorial {
+    background: linear-gradient(180deg, #ECE7DC 0%, #E5E0D5 100%);
+    border-bottom: 1px solid #DFD8C8;
+    padding: 18px clamp(14px, 2.5vw, 28px);
+}
+
+.lc-theater--editorial .lc-theater__frame {
+    box-shadow: 0 20px 44px rgba(46, 56, 86, 0.16);
+    border: 1px solid rgba(46, 56, 86, 0.12);
+}
+
+.lc-editorial-card {
+    border-radius: 16px;
+    background-color: #FFFCF7;
+    border: 1px solid #E6DFD1;
+    box-shadow: 0 2px 10px rgba(46, 56, 86, 0.04);
+}
+
+.lc-editorial-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background-color: #FEF3C7;
+    color: #92400E;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.lc-tip-card {
+    border-radius: 14px;
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    padding: 13px 14px;
+    color: #451A03;
+}
+
+.lc-prompt-chip {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    border: 1px solid #CFD8F2;
+    background-color: #FFFFFF;
+    color: #2E3856;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.lc-prompt-chip:hover {
+    border-color: var(--nb-brand);
+    background-color: var(--nb-brand-soft);
+    color: var(--nb-brand-ink);
+}
+
+.nb-body[data-nb-theme="dark"] .lc-shell--editorial {
+    background-color: #18191C;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-theater--editorial {
+    background: #111318;
+    border-bottom-color: #2A2D33;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-editorial-card {
+    background-color: #202226;
+    border-color: #32363E;
+    color: #E8EAED;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-tip-card {
+    background-color: rgba(251, 191, 36, 0.1);
+    border-color: rgba(251, 191, 36, 0.3);
+    color: #FDE68A;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-prompt-chip {
+    background-color: #2A2D33;
+    border-color: #3D424D;
+    color: #E8EAED;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-editorial-card .bg-white\/70,
+.nb-body[data-nb-theme="dark"] .lc-editorial-card .bg-white\/75 {
+    background-color: #2A2D33 !important;
+    border-color: #383D49 !important;
+}
 /* END: Laracasts + Khan Academy Style Classroom Shell */
 
 /* START: Option B Warm Editorial Classroom Mood (Soft Cream + Indigo + Warm Amber — Zero Harsh Slab Clash) */

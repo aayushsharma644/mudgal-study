@@ -1,4 +1,4 @@
-{{-- START: courses/learn.blade.php - Option B Warm Editorial Classroom (Reactive studioWorkspace getters, Warm Ivory/Indigo/Amber mood, Exam-Cracker Soul) --}}
+{{-- START: courses/learn.blade.php - Option B Warm Editorial Classroom (Reactive Navigation, Cohesive Cream/Indigo Palette, Exam-Cracker Tip & Prompt Chips) --}}
 @extends('layouts.app-course', ['classroomMode' => true, 'courseTitle' => $course->title, 'backUrl' => route('courses.show', $course)])
 
 @section('title', 'Classroom — ' . $course->title)
@@ -16,7 +16,7 @@
          totalTopics: {{ $totalTopics }},
          weightageBreakdown: @js($weights),
          topicStatuses: @js($topics->pluck('status', 'id')),
-         orderedTopicIds: @js($topics->pluck('id')->values()),
+         orderedTopicIds: @js($topics->pluck('id')->map(fn ($id) => (int) $id)->values()),
          routes: {
              topicLoad: '{{ route('workspace.topic.load', [$course, '__TOPIC__']) }}',
              topicRegenerate: '{{ route('workspace.topic.regenerate', [$course, '__TOPIC__']) }}',
@@ -31,7 +31,7 @@
     {{-- Mobile Backdrop for Left Curriculum Drawer --}}
     <div x-show="sidebarOpen" x-cloak class="lc-backdrop lg:hidden" @click="sidebarOpen = false"></div>
 
-    {{-- LEFT COLLAPSIBLE CURRICULUM DRAWER (Laracasts + Khan Academy style) --}}
+    {{-- LEFT COLLAPSIBLE CURRICULUM DRAWER --}}
     <aside class="lc-sidebar" :class="sidebarOpen ? 'is-open' : 'is-closed'" aria-label="Course curriculum">
         <div class="lc-sidebar__head">
             <div class="min-w-0">
@@ -58,9 +58,9 @@
                         @foreach ($unitTopics as $item)
                             <button type="button"
                                     class="lc-lesson"
-                                    :class="topic && topic.id === {{ $item->id }} ? 'is-active' : ''"
+                                    :class="topic && Number(topic.id) === {{ $item->id }} ? 'is-active' : ''"
                                     @click="selectTopic({{ $item->id }}); lessonStep = 'notes'; if (window.innerWidth < 1024) sidebarOpen = false;">
-                                <span class="lc-lesson__icon" :class="isTopicMastered({{ $item->id }}) ? 'is-done' : (topic && topic.id === {{ $item->id }} ? 'is-active' : '')">
+                                <span class="lc-lesson__icon" :class="isTopicMastered({{ $item->id }}) ? 'is-done' : (topic && Number(topic.id) === {{ $item->id }} ? 'is-active' : '')">
                                     <template x-if="isTopicMastered({{ $item->id }})">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                     </template>
@@ -86,7 +86,7 @@
             @endforeach
         </div>
 
-        {{-- PINNED BOTTOM COURSE PROGRESS FOOTER (Laracasts Series Progress pattern) --}}
+        {{-- PINNED BOTTOM COURSE PROGRESS FOOTER --}}
         <div class="lc-sidebar__foot">
             <div class="flex items-center justify-between text-xs font-bold mb-1.5">
                 <span class="opacity-75">Course Progress</span>
@@ -104,9 +104,8 @@
         </div>
     </aside>
 
-    {{-- MAIN CLASSROOM STAGE --}}
+    {{-- MAIN WARM EDITORIAL CLASSROOM STAGE --}}
     <main class="lc-main">
-        {{-- Floating Toggle Button when Left Sidebar is Collapsed --}}
         <button x-show="!sidebarOpen"
                 x-cloak
                 type="button"
@@ -117,8 +116,8 @@
             <span>Curriculum</span>
         </button>
 
-        {{-- FULL-WIDTH DARK VIDEO THEATER STAGE --}}
-        <div class="lc-theater">
+        {{-- WARM EDITORIAL VIDEO STAGE (Cohesive soft cream-indigo backdrop, zero harsh black slab) --}}
+        <div class="lc-theater lc-theater--editorial">
             <div class="lc-theater__frame">
                 <template x-if="topic && topic.youtube_embed_url">
                     <iframe :src="topic.youtube_embed_url"
@@ -148,7 +147,7 @@
             </div>
         </div>
 
-        {{-- CLEAN ACTION BAR (Zero duplicate tab buttons!) --}}
+        {{-- CLEAN, NON-DUPLICATED ACTION BAR: Prev | Lesson X of Y + Mark Complete & Next | Next --}}
         <div class="lc-action-bar">
             <button type="button"
                     class="nb-btn nb-btn--sm rounded-full shrink-0"
@@ -157,9 +156,9 @@
                 ← Prev
             </button>
 
-            <div class="flex items-center gap-3">
-                <span class="hidden sm:inline text-xs font-semibold opacity-65"
-                      x-text="currentTopicIndex >= 0 ? ('Lesson ' + (currentTopicIndex + 1) + ' of ' + orderedTopicIds.length) : ''"></span>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EEF0FF] text-[#2F3EC2]"
+                      x-text="'Lesson ' + (currentTopicIndex >= 0 ? currentTopicIndex + 1 : 1) + ' of ' + orderedTopicIds.length"></span>
                 <button type="button"
                         class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-5"
                         @click="completeAndNext()">
@@ -175,19 +174,23 @@
             </button>
         </div>
 
-        {{-- 2-COLUMN CLEAN READING AREA (Left: Lesson Title & Meta | Right: Tabbed Content) --}}
+        {{-- 2-COLUMN EDITORIAL READING AREA --}}
         <div class="lc-content-grid">
-            {{-- Left Column: Lesson Title, Metadata & Instructor --}}
+            {{-- Left Column: Lesson Title + Compact Meta + Exam Focus Tip --}}
             <div class="lc-meta-col space-y-4">
                 <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="lc-editorial-pill">Exam Ready</span>
+                        <span class="text-[11px] font-bold opacity-65" x-text="topic ? (topic.status === 'mastered' ? 'Completed ✓' : (topic.status === 'in_progress' ? 'In Progress' : 'Up Next')) : ''"></span>
+                    </div>
                     <p class="text-[11px] font-bold uppercase tracking-wider text-[#4255FF]" x-text="topic ? topic.unit_name : ''"></p>
-                    <h1 class="text-xl sm:text-2xl font-extrabold leading-tight" x-text="topic ? topic.topic_title : 'Select a lesson'"></h1>
+                    <h1 class="text-xl sm:text-2xl font-extrabold leading-snug" x-text="topic ? topic.topic_title : 'Select a lesson'"></h1>
                 </div>
 
                 <div class="lc-meta-table">
                     <div class="lc-meta-row">
                         <span class="opacity-65">Lesson</span>
-                        <span class="font-bold" x-text="(currentTopicIndex + 1) + ' of ' + orderedTopicIds.length"></span>
+                        <span class="font-bold" x-text="(currentTopicIndex >= 0 ? currentTopicIndex + 1 : 1) + ' of ' + orderedTopicIds.length"></span>
                     </div>
                     <div class="lc-meta-row">
                         <span class="opacity-65">Duration</span>
@@ -203,20 +206,16 @@
                     </div>
                 </div>
 
-                <div class="lc-teacher-tip">
-                    <p class="lc-teacher-tip__label">Exam-Cracker Tip</p>
+                {{-- Warm Editorial Study Tip Card (Human touch & exam focus) --}}
+                <div class="lc-tip-card space-y-1.5">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#B45309]">Study Coach Tip</p>
                     <p class="text-xs leading-relaxed opacity-85">
-                        Watch the concept first, then switch to <strong>Notes &amp; Map</strong> for the 10-mark answer structure, and test yourself with <strong>Flashcards</strong> before moving on.
+                        Draw the concept diagram once on paper after watching. In 10-mark university answers, a neat labeled diagram easily adds <strong>2–3 bonus marks</strong>.
                     </p>
-                </div>
-
-                <div class="nb-overview-card p-3.5 space-y-1">
-                    <p class="text-[11px] font-bold uppercase tracking-wide opacity-65">Your Status</p>
-                    <p class="text-xs font-extrabold" x-text="topic && isTopicMastered(topic.id) ? 'Completed ✓' : (topic && isTopicInProgress(topic.id) ? 'In Progress' : 'Not started yet')"></p>
                 </div>
             </div>
 
-            {{-- Right Column: Compact Underline Tabs & Lesson Materials --}}
+            {{-- Right Column: Compact Underline Tabs & Rich Content --}}
             <div class="lc-tabs-col min-w-0 space-y-3">
                 <div class="cr-tabs" role="tablist" aria-label="Classroom lesson tabs">
                     <button type="button" class="cr-tab" :class="lessonStep === 'notes' ? 'is-active' : ''" @click="lessonStep = 'notes'">Notes &amp; Map</button>
@@ -228,10 +227,10 @@
                 <div x-show="loadingTopic" x-cloak class="nb-empty py-8">Loading lesson notes…</div>
                 <div x-show="!loadingTopic && errorNotice" x-cloak class="nb-alert nb-alert--error" x-text="errorNotice"></div>
 
-                {{-- Tab 1: Notes & Visual Concept Map --}}
-                <div x-show="!loadingTopic && lessonStep === 'notes'" class="nb-overview-card space-y-3 p-4 sm:p-5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wide opacity-65">Lesson Summary &amp; Concept Map</span>
+                {{-- Tab 1: Rich Editorial Notes & Mermaid Concept Map --}}
+                <div x-show="!loadingTopic && lessonStep === 'notes'" class="lc-editorial-card space-y-3 p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#E8E2D5]">
+                        <span class="text-xs font-extrabold uppercase tracking-wider opacity-70">Revision Notes &amp; Concept Map</span>
                         <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="regenerateLesson()" :disabled="regenerating || !topic">
                             <span x-show="!regenerating">Refresh Notes</span>
                             <span x-show="regenerating" x-cloak>Refreshing…</span>
@@ -247,7 +246,7 @@
                 {{-- Tab 2: PDF Notes & Recommended Textbooks --}}
                 <div x-show="!loadingTopic && lessonStep === 'resources'" x-cloak class="space-y-3">
                     <template x-if="topic && topic.notes_pdf_url">
-                        <div class="nb-overview-card flex flex-wrap items-center justify-between gap-2">
+                        <div class="lc-editorial-card flex flex-wrap items-center justify-between gap-2 p-5">
                             <div>
                                 <p class="text-sm font-bold">Teacher PDF Notes</p>
                                 <p class="text-xs opacity-70">Official downloadable notes attached to this lesson.</p>
@@ -256,14 +255,14 @@
                         </div>
                     </template>
 
-                    <div class="nb-overview-card space-y-3">
+                    <div class="lc-editorial-card space-y-3 p-5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <p class="text-sm font-extrabold">Recommended Textbooks &amp; Chapters</p>
                             <span class="nb-badge">{{ count($course->recommended_books) }} books</span>
                         </div>
                         <div class="grid gap-2.5 sm:grid-cols-2">
                             @foreach ($course->recommended_books as $book)
-                                <div class="p-3 rounded-xl border border-[#E2E7F0] space-y-0.5">
+                                <div class="p-3.5 rounded-xl border border-[#E6DFD1] bg-white/70 space-y-0.5">
                                     <p class="text-xs font-extrabold">{{ $book['title'] }}</p>
                                     <p class="text-[11px] font-semibold text-[#4255FF]">{{ $book['author'] }}</p>
                                     <p class="text-[11px] opacity-75">{{ $book['chapters'] }}</p>
@@ -274,14 +273,20 @@
                 </div>
 
                 {{-- Tab 3: Flashcards --}}
-                <div x-show="!loadingTopic && lessonStep === 'flashcards'" x-cloak class="space-y-3">
-                    <button type="button" class="nb-btn nb-btn--primary nb-btn--sm rounded-full" @click="generateFlashcards()" :disabled="loadingFlashcards || !topic">
-                        <span x-show="!loadingFlashcards">Generate Flashcards</span>
-                        <span x-show="loadingFlashcards" x-cloak>Creating…</span>
-                    </button>
+                <div x-show="!loadingTopic && lessonStep === 'flashcards'" x-cloak class="lc-editorial-card space-y-3 p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <p class="text-sm font-extrabold">Active Recall Flashcards</p>
+                            <p class="text-xs opacity-70">Generate instant memory cards from this exact lesson.</p>
+                        </div>
+                        <button type="button" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4" @click="generateFlashcards()" :disabled="loadingFlashcards || !topic">
+                            <span x-show="!loadingFlashcards">Generate Flashcards</span>
+                            <span x-show="loadingFlashcards" x-cloak>Creating…</span>
+                        </button>
+                    </div>
                     <div class="grid sm:grid-cols-2 gap-2.5">
                         <template x-for="(card, idx) in flashcards" :key="idx">
-                            <div class="nb-overview-card">
+                            <div class="p-3.5 rounded-xl border border-[#E6DFD1] bg-white/75">
                                 <p class="text-xs font-bold text-[#4255FF]" x-text="card.front || card.question"></p>
                                 <p class="text-xs opacity-80 mt-1.5" x-text="card.back || card.answer"></p>
                             </div>
@@ -289,26 +294,43 @@
                     </div>
                 </div>
 
-                {{-- Tab 4: Inline AI Doubt Solver (With Quick Starter Prompts!) --}}
-                <div x-show="!loadingTopic && lessonStep === 'doubt'" x-cloak class="nb-overview-card space-y-4 p-5">
+                {{-- Tab 4: Rich AI Doubt Solver with Quick Prompt Chips --}}
+                <div x-show="!loadingTopic && lessonStep === 'doubt'" x-cloak class="lc-editorial-card space-y-4 p-5 sm:p-6">
                     <div class="space-y-1">
                         <p class="text-sm font-extrabold">Ask Your AI Professor About This Lesson</p>
-                        <p class="text-xs opacity-70">Instant Hinglish/English explanations grounded in this exact topic.</p>
+                        <p class="text-xs opacity-70">Get instant step-by-step explanations in {{ $profile?->preferred_language ?? 'Hinglish' }} — tailored for your exam.</p>
                     </div>
+
+                    {{-- Quick Starter Prompt Chips (eliminates blank empty-box feel) --}}
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" class="nb-btn nb-btn--sm rounded-full text-xs" @click="doubtInput = 'Explain this topic in simple Hinglish with a real-life example'; askDoubt()">Simple Hinglish me samjhao</button>
-                        <button type="button" class="nb-btn nb-btn--sm rounded-full text-xs" @click="doubtInput = 'Write a full 10-mark university exam answer with headings and diagram points'; askDoubt()">10-mark answer format</button>
-                        <button type="button" class="nb-btn nb-btn--sm rounded-full text-xs" @click="doubtInput = 'Give me 3 most likely exam questions from this topic'; askDoubt()">Likely exam questions</button>
+                        <button type="button"
+                                class="lc-prompt-chip"
+                                @click="doubtInput = 'Explain this topic in very simple Hinglish with a real-life example.'; askDoubt()">
+                            Simple Hinglish example
+                        </button>
+                        <button type="button"
+                                class="lc-prompt-chip"
+                                @click="doubtInput = 'Give me a full-marks 10-mark university exam answer format with headings and key points.'; askDoubt()">
+                            10-mark answer format
+                        </button>
+                        <button type="button"
+                                class="lc-prompt-chip"
+                                @click="doubtInput = 'What are the most common mistakes students make in this topic during exams?'; askDoubt()">
+                            Common exam traps
+                        </button>
                     </div>
+
                     <form class="flex flex-wrap gap-2" @submit.prevent="askDoubt()">
-                        <input type="text" x-model="doubtInput" placeholder="Or type your own doubt here…" class="nb-input flex-1 min-w-[200px]">
+                        <input type="text" x-model="doubtInput" placeholder="Ask anything you didn’t understand in this lecture…" class="nb-input flex-1 min-w-[200px]">
                         <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-5" :disabled="askingDoubt || !topic">
-                            <span x-show="!askingDoubt">Ask Professor →</span>
+                            <span x-show="!askingDoubt">Ask AI →</span>
                             <span x-show="askingDoubt" x-cloak>Thinking…</span>
                         </button>
                     </form>
+
                     <template x-if="doubtResponse">
-                        <div class="p-4 rounded-xl bg-[#EEF0FF] text-[#2E3856] text-sm leading-relaxed" x-text="typeof doubtResponse === 'string' ? doubtResponse : (doubtResponse.answer || JSON.stringify(doubtResponse))"></div>
+                        <div class="p-4 rounded-xl bg-[#EEF0FF] text-[#2E3856] text-sm leading-relaxed border border-[#CFD8F2]"
+                             x-text="typeof doubtResponse === 'string' ? doubtResponse : (doubtResponse.answer || JSON.stringify(doubtResponse))"></div>
                     </template>
                 </div>
             </div>
