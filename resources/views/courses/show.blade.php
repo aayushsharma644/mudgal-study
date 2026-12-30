@@ -62,56 +62,52 @@
                 </section>
             @endif
 
-            @if (! empty($weights))
-                <section class="nb-overview-card space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-base font-extrabold">Unit Weightage Breakdown</h2>
-                        <span class="text-xs opacity-65">Estimated marks focus</span>
-                    </div>
-                    <div class="space-y-3">
-                        @foreach ($weights as $w)
-                            @php $pct = max(5, min(100, (int) ($w['percentage'] ?? 20))); @endphp
-                            <div class="space-y-1">
-                                <div class="flex items-center justify-between gap-2 text-xs">
-                                    <span class="font-bold">{{ $w['unit'] ?? 'Unit' }}</span>
-                                    <span class="font-bold text-[#4255FF]">{{ $pct }}%</span>
-                                </div>
-                                <div class="nb-weight-bar">
-                                    <div class="nb-weight-bar__fill" style="width: {{ $pct }}%"></div>
-                                </div>
-                                @if (! empty($w['notes']))
-                                    <p class="text-[11px] opacity-70">{{ $w['notes'] }}</p>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                </section>
-            @endif
-
-            {{-- Expandable Course Curriculum Accordion --}}
-            <section class="space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-lg font-extrabold">Course Curriculum</h2>
-                    <span class="text-xs opacity-70">{{ $groupedUnits->count() }} modules · {{ $totalTopics }} lessons · {{ $durationLabel }}</span>
+            {{-- Unified Modules + Weightage + ALL Topics Expanded by Default (Zero Repeat) --}}
+            <section class="space-y-4">
+                <div class="rounded-2xl border px-5 py-4 text-center space-y-1" style="background-color: var(--nb-brand-soft, #EEF0FF); border-color: var(--nb-border-strong, #CFD8F2);">
+                    <h2 class="text-lg sm:text-xl font-extrabold">Syllabus, Unit Weightage &amp; Topics</h2>
+                    <p class="text-xs sm:text-sm opacity-75">{{ $groupedUnits->count() }} modules · {{ $totalTopics }} lessons · {{ $durationLabel }}</p>
                 </div>
 
                 @forelse ($groupedUnits as $unitName => $unitTopics)
-                    <div class="nb-module-card" x-data="{ open: {{ $loop->first ? 'true' : 'false' }} }">
+                    @php
+                        $unitIdx = $loop->index;
+                        $unitWeight = $weights[$unitIdx] ?? null;
+                        $unitPct = is_array($unitWeight) ? max(5, min(100, (int) ($unitWeight['percentage'] ?? 0))) : null;
+                        $unitNote = is_array($unitWeight) ? trim((string) ($unitWeight['notes'] ?? '')) : '';
+                    @endphp
+                    <div class="nb-module-card" x-data="{ open: true }">
                         <button type="button"
-                                class="nb-module-card__head w-full text-left cursor-pointer border-0"
+                                class="nb-module-card__head w-full text-left cursor-pointer border-0 flex-col items-stretch gap-2"
                                 @click="open = !open"
                                 :aria-expanded="open.toString()">
-                            <div class="min-w-0">
-                                <p class="text-[11px] font-bold uppercase tracking-wide opacity-65">Module {{ $loop->iteration }}</p>
-                                <h3 class="text-sm font-extrabold truncate">{{ $unitName }}</h3>
+                            <div class="flex items-center justify-between gap-3 w-full">
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-bold uppercase tracking-wide text-[#4255FF]">Module {{ $loop->iteration }}</p>
+                                    <h3 class="text-sm sm:text-base font-extrabold">{{ $unitName }}</h3>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    @if ($unitPct !== null)
+                                        <span class="nb-badge">{{ $unitPct }}% weight</span>
+                                    @endif
+                                    <span class="nb-badge nb-badge--muted">{{ $unitTopics->count() }} {{ $unitTopics->count() === 1 ? 'topic' : 'topics' }}</span>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" :class="open ? 'rotate-180' : ''" class="transition-transform"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <span class="nb-badge nb-badge--muted">{{ $unitTopics->count() }} lessons</span>
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" :class="open ? 'rotate-180' : ''" class="transition-transform"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                            </div>
+
+                            @if ($unitPct !== null)
+                                <div class="w-full space-y-1">
+                                    <div class="nb-weight-bar">
+                                        <div class="nb-weight-bar__fill" style="width: {{ $unitPct }}%"></div>
+                                    </div>
+                                    @if ($unitNote !== '')
+                                        <p class="text-[11px] opacity-70">{{ $unitNote }}</p>
+                                    @endif
+                                </div>
+                            @endif
                         </button>
 
-                        <div x-show="open" x-cloak>
+                        <div x-show="open">
                             @foreach ($unitTopics as $lesson)
                                 @php $canOpen = $isOwner || $isEnrolled; @endphp
                                 @if ($canOpen)
@@ -123,7 +119,7 @@
                                         {{ $lesson->status === 'mastered' ? '✓' : $loop->iteration }}
                                     </span>
                                     <div class="min-w-0 flex-1">
-                                        <p class="text-sm font-semibold truncate">{{ $lesson->topic_title }}</p>
+                                        <p class="text-sm font-semibold">{{ $lesson->topic_title }}</p>
                                         <p class="text-[11px] opacity-65">
                                             @if ($lesson->video_url) Video lecture @else Lesson notes @endif
                                             @if ($lesson->notes_pdf_path) · PDF Notes @endif

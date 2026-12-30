@@ -1,4 +1,4 @@
-{{-- START: courses/explore.blade.php - 3-Pillar Courses Catalog with Grouped Rows (UG/PG, PG Entrance/Central/State CS Exams, Professional Tracks) --}}
+{{-- START: courses/explore.blade.php - 3-Level Official Courses Catalog (Pillars → Clean Degree/Exam Program Rows → Subject List) --}}
 @extends(auth()->check() ? 'layouts.app-notebook' : 'layouts.public', auth()->check() ? ['switcherCourses' => $userCourses] : [])
 
 @section('title', 'Courses — Mudgal-Study')
@@ -9,7 +9,16 @@
 @endguest
 
 @php
-    $allRows = $publicCourses->getCollection();
+    $allCourses = $publicCourses->getCollection();
+
+    $countMatching = fn (array $terms) => $allCourses->filter(function ($c) use ($terms) {
+        foreach ($terms as $t) {
+            if (str_contains($c->title, $t)) {
+                return true;
+            }
+        }
+        return false;
+    })->count();
 
     $pillars = [
         'university_exam' => [
@@ -21,20 +30,20 @@
             'rows' => [
                 [
                     'heading' => 'UG — Undergraduate Programs',
-                    'sub' => 'Semester-wise courses for B.Tech, B.Sc (CS / IT), and BCA students.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'B.Tech') || str_contains($c->title, 'B.Sc') || str_contains($c->title, 'BCA'))->values(),
-                    'upcoming' => [
-                        ['title' => 'B.Sc (Computer Science / IT)', 'desc' => 'Core programming, DBMS, OS & discrete math semester tracks.'],
-                        ['title' => 'BCA (All Semesters)', 'desc' => 'C/C++, Java, Web Dev, Data Structures & exam PYQs.'],
+                    'sub' => 'Select your degree to view semester-wise courses & PYQs.',
+                    'programs' => [
+                        ['sub' => 'btech', 'title' => 'B.Tech', 'desc' => 'Engineering semesters: DBMS, OS, CN, Algorithms & core CS subjects.', 'count' => $countMatching(['B.Tech'])],
+                        ['sub' => 'bsc', 'title' => 'B.Sc (Computer Science / IT)', 'desc' => 'Core programming, DBMS, operating systems & discrete math tracks.', 'count' => $countMatching(['B.Sc'])],
+                        ['sub' => 'bca', 'title' => 'BCA (Computer Applications)', 'desc' => 'C/C++, Java, Web Dev, Data Structures & semester exam PYQs.', 'count' => $countMatching(['BCA'])],
                     ],
                 ],
                 [
                     'heading' => 'PG — Postgraduate Programs',
-                    'sub' => 'Advanced courses for M.Tech / M.E., MCA, and M.Sc (CS / IT) students.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'CSME') || str_contains($c->title, 'M.Tech') || str_contains($c->title, 'M.E.') || str_contains($c->title, 'MCA') || str_contains($c->title, 'M.Sc'))->values(),
-                    'upcoming' => [
-                        ['title' => 'MCA (Computer Applications)', 'desc' => 'Algorithms, CN, OS, ML & software engineering modules.'],
-                        ['title' => 'M.Sc (Computer Science / IT)', 'desc' => 'Theory of computation, AI, databases & semester PYQs.'],
+                    'sub' => 'Select your postgraduate program to open all subjects inside.',
+                    'programs' => [
+                        ['sub' => 'mtech', 'title' => 'M.Tech / M.E.', 'desc' => 'First Semester CSME 101A–104A: AOS, Algorithms, ACN & Machine Learning.', 'count' => $countMatching(['CSME', 'M.Tech', 'M.E.'])],
+                        ['sub' => 'mca', 'title' => 'MCA (Computer Applications)', 'desc' => 'Algorithms, CN, OS, ML & software engineering modules.', 'count' => $countMatching(['MCA'])],
+                        ['sub' => 'msc', 'title' => 'M.Sc (Computer Science / IT)', 'desc' => 'Theory of computation, AI, databases & semester PYQs.', 'count' => $countMatching(['M.Sc'])],
                     ],
                 ],
             ],
@@ -49,33 +58,28 @@
                 [
                     'heading' => 'PG Entrance Exams (Computer Science)',
                     'sub' => 'National entrance exams for M.Tech, MCA & PhD admissions.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'GATE') || str_contains($c->title, 'CUET') || str_contains($c->title, 'NIMCET') || str_contains($c->title, 'NET'))->values(),
-                    'upcoming' => [
-                        ['title' => 'CUET PG (Computer Science)', 'desc' => 'High-yield syllabus notes, topic tests & mock series.'],
-                        ['title' => 'NIMCET (MCA Entrance)', 'desc' => 'Math, Reasoning, Computer Awareness & PYQs.'],
-                        ['title' => 'UGC NET / JRF (CS)', 'desc' => 'Unit-wise CS Paper II notes & previous year papers.'],
+                    'programs' => [
+                        ['sub' => 'gate', 'title' => 'GATE CS & IT', 'desc' => 'Core CS subjects, solved numericals, weightage & PYQ drills.', 'count' => $countMatching(['GATE'])],
+                        ['sub' => 'upsc', 'title' => 'CUET PG (Computer Science)', 'desc' => 'High-yield syllabus notes, topic tests & mock series.', 'count' => $countMatching(['CUET'])],
+                        ['sub' => 'ssc', 'title' => 'NIMCET & UGC NET (CS)', 'desc' => 'MCA entrance & Paper II CS notes with previous year papers.', 'count' => $countMatching(['NIMCET', 'NET'])],
                     ],
                 ],
                 [
                     'heading' => 'Central Government Exams (CS / IT)',
                     'sub' => 'Scientist, Engineer & IT Officer recruitment across India.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'ISRO') || str_contains($c->title, 'NIC') || str_contains($c->title, 'DRDO') || str_contains($c->title, 'RRB') || str_contains($c->title, 'IBPS'))->values(),
-                    'upcoming' => [
-                        ['title' => 'ISRO Scientist / Engineer (CS)', 'desc' => 'Core CS subjects + previous ISRO technical papers.'],
-                        ['title' => 'NIC Scientist-B / Scientific Officer', 'desc' => 'Technical CS, CN, DBMS, OS & software engineering.'],
-                        ['title' => 'DRDO CEPTAM & BARC OCES (CS)', 'desc' => 'Concept drills & numerical practice for PSU exams.'],
-                        ['title' => 'IBPS SO (IT Officer) & RRB JE (IT)', 'desc' => 'DBMS, Networking, Security & rapid revision notes.'],
+                    'programs' => [
+                        ['sub' => 'gate', 'title' => 'ISRO Scientist / Engineer (CS)', 'desc' => 'Core CS subjects + previous ISRO technical papers.', 'count' => $countMatching(['ISRO'])],
+                        ['sub' => 'gate', 'title' => 'NIC Scientist-B & DRDO (CS)', 'desc' => 'Technical CS, CN, DBMS, OS & software engineering.', 'count' => $countMatching(['NIC', 'DRDO'])],
+                        ['sub' => 'banking', 'title' => 'IBPS SO (IT) & RRB JE (IT)', 'desc' => 'DBMS, Networking, Security & rapid revision notes.', 'count' => $countMatching(['IBPS', 'RRB'])],
                     ],
                 ],
                 [
                     'heading' => 'State Government Exams (CS / IT)',
                     'sub' => 'State PSC, Programmer, Lecturer & Computer Instructor exams.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'RPSC') || str_contains($c->title, 'RSMSSB') || str_contains($c->title, 'UPPSC') || str_contains($c->title, 'BPSC'))->values(),
-                    'upcoming' => [
-                        ['title' => 'RPSC Programmer & System Analyst', 'desc' => 'SAD, DBMS, Networking, Java & Rajasthan GK prep.'],
-                        ['title' => 'RSMSSB IA / Computer Instructor', 'desc' => 'Complete IT fundamentals, pedagogy & mock tests.'],
-                        ['title' => 'UPPSC Lecturer / BPSC TRE (CS)', 'desc' => 'State-level computer science teacher exam tracks.'],
-                        ['title' => 'State PSC IT Officer', 'desc' => 'Core CS syllabus + state-specific previous papers.'],
+                    'programs' => [
+                        ['sub' => 'upsc', 'title' => 'RPSC Programmer & Analyst', 'desc' => 'SAD, DBMS, Networking, Java & state GK prep.', 'count' => $countMatching(['RPSC'])],
+                        ['sub' => 'upsc', 'title' => 'RSMSSB IA / Computer Instructor', 'desc' => 'Complete IT fundamentals, pedagogy & mock tests.', 'count' => $countMatching(['RSMSSB'])],
+                        ['sub' => 'upsc', 'title' => 'UPPSC Lecturer / BPSC TRE (CS)', 'desc' => 'State-level computer science teacher exam tracks.', 'count' => $countMatching(['UPPSC', 'BPSC'])],
                     ],
                 ],
             ],
@@ -90,30 +94,27 @@
                 [
                     'heading' => 'Software Development',
                     'sub' => 'Job-ready engineering tracks for internships & product roles.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'Web') || str_contains($c->title, 'Laravel') || str_contains($c->title, 'DSA') || str_contains($c->title, 'System Design'))->values(),
-                    'upcoming' => [
-                        ['title' => 'Full-Stack Web Dev (Laravel + React)', 'desc' => 'REST APIs, auth, databases, deployment & live projects.'],
-                        ['title' => 'DSA & Coding Interviews', 'desc' => 'Arrays, trees, graphs, DP & timed interview drills.'],
-                        ['title' => 'System Design Fundamentals', 'desc' => 'Caching, queues, load balancers & scalable architectures.'],
+                    'programs' => [
+                        ['sub' => 'web', 'title' => 'Full-Stack Web Dev', 'desc' => 'Laravel, React, REST APIs, databases & live deployment.', 'count' => $countMatching(['Web', 'Laravel'])],
+                        ['sub' => 'dsa', 'title' => 'DSA & Coding Interviews', 'desc' => 'Arrays, trees, graphs, DP & timed interview drills.', 'count' => $countMatching(['DSA'])],
+                        ['sub' => 'web', 'title' => 'System Design Fundamentals', 'desc' => 'Caching, queues, load balancers & scalable architectures.', 'count' => $countMatching(['System Design'])],
                     ],
                 ],
                 [
                     'heading' => 'AI, Data & Cloud',
                     'sub' => 'Modern AI engineering, analytics & deployment skills.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'AI') || str_contains($c->title, 'Data') || str_contains($c->title, 'Cloud') || str_contains($c->title, 'DevOps'))->values(),
-                    'upcoming' => [
-                        ['title' => 'AI & Machine Learning Engineering', 'desc' => 'Python, ML models, LLMs, RAG & Gemini API projects.'],
-                        ['title' => 'Data Science & SQL Analytics', 'desc' => 'Statistics, Pandas, SQL optimization & visualization.'],
-                        ['title' => 'Cloud & DevOps (Docker / AWS)', 'desc' => 'Containers, CI/CD pipelines & cloud deployment.'],
+                    'programs' => [
+                        ['sub' => 'ml', 'title' => 'AI & Machine Learning', 'desc' => 'Python, ML models, LLMs, RAG & Gemini API projects.', 'count' => $countMatching(['AI', 'Machine Learning'])],
+                        ['sub' => 'data', 'title' => 'Data Science & SQL', 'desc' => 'Statistics, Pandas, SQL optimization & visualization.', 'count' => $countMatching(['Data Science'])],
+                        ['sub' => 'cloud', 'title' => 'Cloud & DevOps', 'desc' => 'Docker, CI/CD pipelines & cloud deployment.', 'count' => $countMatching(['Cloud', 'DevOps'])],
                     ],
                 ],
                 [
                     'heading' => 'Security & Core Engineering',
                     'sub' => 'Foundational systems, Linux & cybersecurity skills.',
-                    'courses' => $allRows->filter(fn ($c) => str_contains($c->title, 'Security') || str_contains($c->title, 'Linux') || str_contains($c->title, 'Cyber'))->values(),
-                    'upcoming' => [
-                        ['title' => 'Cybersecurity & Networking', 'desc' => 'Ethical hacking basics, OWASP, firewalls & TLS.'],
-                        ['title' => 'Linux, Git & Shell Mastery', 'desc' => 'Production servers, SSH, cron & version control.'],
+                    'programs' => [
+                        ['sub' => 'cloud', 'title' => 'Cybersecurity & Networking', 'desc' => 'Ethical hacking basics, OWASP, firewalls & TLS.', 'count' => $countMatching(['Cyber', 'Security'])],
+                        ['sub' => 'cloud', 'title' => 'Linux, Git & Shell Mastery', 'desc' => 'Production servers, SSH, cron & version control.', 'count' => $countMatching(['Linux'])],
                     ],
                 ],
             ],
@@ -121,7 +122,24 @@
     ];
 
     $activePillar = $goalFilter !== '' ? ($pillars[$goalFilter] ?? null) : null;
-    $showSearchResults = $search !== '';
+    $showSubjects = $search !== '' || $sub !== '';
+    $subTitleMap = [
+        'mtech' => 'M.Tech / M.E. — Subjects',
+        'btech' => 'B.Tech — Subjects',
+        'bsc' => 'B.Sc (CS / IT) — Subjects',
+        'bca' => 'BCA — Subjects',
+        'mca' => 'MCA — Subjects',
+        'msc' => 'M.Sc (CS / IT) — Subjects',
+        'gate' => 'GATE CS & IT — Courses',
+        'upsc' => 'State & PG Exams — Courses',
+        'ssc' => 'NIMCET & NET — Courses',
+        'banking' => 'IBPS SO & RRB JE (IT) — Courses',
+        'web' => 'Software Development — Courses',
+        'ml' => 'AI & Machine Learning — Courses',
+        'dsa' => 'DSA & Coding Interviews — Courses',
+        'data' => 'Data Science & SQL — Courses',
+        'cloud' => 'Cloud, DevOps & Security — Courses',
+    ];
 @endphp
 
 <main class="nb-dash min-h-[calc(100vh-96px)] flex flex-col justify-start py-8 sm:py-10 space-y-8">
@@ -130,7 +148,13 @@
     @endif
 
     <div class="text-center max-w-2xl mx-auto space-y-2">
-        @if ($activePillar)
+        @if ($showSubjects && $activePillar)
+            <a href="{{ route('courses.explore', ['goal_type' => $goalFilter]) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4255FF] hover:underline mb-1">
+                ← Back to {{ $activePillar['title'] }}
+            </a>
+            <h1 class="nb-dash__title text-center">{{ $subTitleMap[$sub] ?? $activePillar['title'] }}</h1>
+            <p class="nb-dash__sub text-center">Pick any subject below to open its full syllabus, unit weightage, videos &amp; PYQs.</p>
+        @elseif ($activePillar)
             <a href="{{ route('courses.explore') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4255FF] hover:underline mb-1">
                 ← All 3 Categories
             </a>
@@ -151,7 +175,7 @@
     </div>
 
     {{-- LEVEL 1: Strictly 3 Clean Tall Category Cards --}}
-    @if (! $activePillar && ! $showSearchResults)
+    @if (! $activePillar && ! $showSubjects)
         <section class="grid gap-6 md:grid-cols-3">
             @foreach ($pillars as $key => $pillar)
                 <a href="{{ route('courses.explore', ['goal_type' => $key]) }}"
@@ -210,21 +234,31 @@
             </div>
         </section>
 
-    {{-- SEARCH RESULTS VIEW --}}
-    @elseif ($showSearchResults)
+    {{-- LEVEL 3: Subjects Inside a Selected Program (or Search Results) --}}
+    @elseif ($showSubjects)
         <form method="GET" action="{{ route('courses.explore') }}" class="nb-filter-bar">
             @if ($goalFilter !== '')
                 <input type="hidden" name="goal_type" value="{{ $goalFilter }}">
             @endif
-            <input type="text" name="q" value="{{ $search }}" placeholder="Search courses…" class="nb-input flex-1 min-w-[200px]">
-            <a href="{{ route('courses.explore', $goalFilter !== '' ? ['goal_type' => $goalFilter] : []) }}" class="nb-btn rounded-full">Clear</a>
+            @if ($sub !== '')
+                <input type="hidden" name="sub" value="{{ $sub }}">
+            @endif
+            <input type="text" name="q" value="{{ $search }}" placeholder="Search subjects…" class="nb-input flex-1 min-w-[200px]">
             <button type="submit" class="nb-btn nb-btn--primary rounded-full px-5">Search</button>
         </form>
 
         @if ($publicCourses->isEmpty())
-            <div class="nb-overview-card text-center py-12 space-y-2">
-                <p class="text-base font-extrabold">No courses found for "{{ $search }}"</p>
-                <p class="text-sm opacity-75">Try another keyword or browse our 3 main categories.</p>
+            <div class="nb-overview-card text-center py-12 space-y-3">
+                <p class="text-base font-extrabold">Subjects for this program are coming soon</p>
+                <p class="text-sm opacity-75 max-w-md mx-auto">Meanwhile, upload your syllabus PDF inside your private AI Notebook to study right away.</p>
+                <div class="flex flex-wrap justify-center gap-2 pt-1">
+                    <a href="{{ route('courses.explore', $goalFilter !== '' ? ['goal_type' => $goalFilter] : []) }}" class="nb-btn nb-btn--sm rounded-full px-4">← Back</a>
+                    @auth
+                        <a href="{{ route('dashboard', ['create' => 1]) }}" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4">Create Private Notebook →</a>
+                    @else
+                        <a href="{{ route('register') }}" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4">Start Free →</a>
+                    @endauth
+                </div>
             </div>
         @else
             <section class="nb-notebook-grid">
@@ -251,10 +285,10 @@
                             @auth
                                 <form method="POST" action="{{ route('courses.enroll', $pub) }}" class="flex-1">
                                     @csrf
-                                    <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Enroll Free →</button>
+                                    <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Enroll Free</button>
                                 </form>
                             @else
-                                <a href="{{ route('login') }}" class="nb-btn nb-btn--primary nb-btn--sm rounded-full flex-1 justify-center">Enroll Free →</a>
+                                <a href="{{ route('login') }}" class="nb-btn nb-btn--primary nb-btn--sm rounded-full flex-1 justify-center">Enroll Free</a>
                             @endauth
                         </div>
                     </article>
@@ -262,82 +296,48 @@
             </section>
         @endif
 
-    {{-- LEVEL 2: Clean Grouped Horizontal Rows (UG/PG, PG Entrance/Central/State, Pro Tracks) --}}
+    {{-- LEVEL 2: Clean Grouped Program Rows (ONLY Degree / Exam Cards — Subjects Open Inside!) --}}
     @else
-        <form method="GET" action="{{ route('courses.explore') }}" class="nb-filter-bar">
-            <input type="hidden" name="goal_type" value="{{ $goalFilter }}">
-            <input type="text"
-                   name="q"
-                   value="{{ $search }}"
-                   placeholder="Search inside {{ $activePillar['title'] }}…"
-                   class="nb-input flex-1 min-w-[200px]">
-            <button type="submit" class="nb-btn nb-btn--primary rounded-full px-5">Search</button>
-        </form>
-
         <div class="space-y-9">
             @foreach ($activePillar['rows'] as $row)
                 <section class="space-y-4">
-                    <div class="rounded-2xl bg-[#EEF0FF] border border-[#CFD8F2] px-5 py-4 text-center space-y-1.5" style="background-color: var(--nb-brand-soft, #EEF0FF); border-color: var(--nb-border-strong, #CFD8F2);">
+                    <div class="rounded-2xl border px-5 py-4 text-center space-y-1" style="background-color: var(--nb-brand-soft, #EEF0FF); border-color: var(--nb-border-strong, #CFD8F2);">
                         <h2 class="text-lg sm:text-xl font-extrabold">{{ $row['heading'] }}</h2>
                         <p class="text-xs sm:text-sm opacity-75">{{ $row['sub'] }}</p>
-                        <div class="pt-0.5 flex justify-center">
-                            <span class="nb-badge">
-                                {{ $row['courses']->count() }} live
-                            </span>
-                        </div>
                     </div>
 
-                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                        {{-- Live Published Official Courses in This Row --}}
-                        @foreach ($row['courses'] as $pub)
-                            <article class="nb-card">
-                                <div class="space-y-3">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="nb-badge">{{ str_contains($pub->title, 'CSME') ? 'M.Tech / M.E. Sem 1' : 'Live Course' }}</span>
-                                        <span class="nb-vis-pill nb-vis-pill--public">{{ $pub->price_inr > 0 ? '₹' . number_format($pub->price_inr) : 'Free' }}</span>
+                    <div class="grid gap-5 md:grid-cols-3">
+                        @foreach ($row['programs'] as $prog)
+                            @php $isLive = $prog['count'] > 0; @endphp
+                            @if ($isLive)
+                                <a href="{{ route('courses.explore', ['goal_type' => $goalFilter, 'sub' => $prog['sub']]) }}"
+                                   class="nb-overview-card flex flex-col justify-between gap-5 p-6 min-h-[185px] no-underline transition hover:border-[#4255FF] hover:shadow-md">
+                                    <div class="space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="nb-badge">{{ $prog['count'] }} {{ $prog['count'] === 1 ? 'subject' : 'subjects' }} live</span>
+                                            <span class="nb-vis-pill nb-vis-pill--public">Free</span>
+                                        </div>
+                                        <h3 class="text-lg font-extrabold leading-snug">{{ $prog['title'] }}</h3>
+                                        <p class="text-xs opacity-75 leading-relaxed">{{ $prog['desc'] }}</p>
                                     </div>
-                                    <div>
-                                        <h3 class="text-base font-extrabold leading-snug">{{ $pub->title }}</h3>
-                                        @if ($pub->description)
-                                            <p class="text-xs opacity-75 mt-1 line-clamp-2">{{ $pub->description }}</p>
-                                        @endif
+                                    <p class="text-xs font-bold text-[#4255FF] pt-3 border-t border-[#EDF0F7]">Open Subjects →</p>
+                                </a>
+                            @else
+                                <div class="nb-overview-card flex flex-col justify-between gap-5 p-6 min-h-[185px] border-dashed">
+                                    <div class="space-y-2.5">
+                                        <span class="nb-badge nb-badge--muted">Coming Soon</span>
+                                        <h3 class="text-lg font-extrabold leading-snug">{{ $prog['title'] }}</h3>
+                                        <p class="text-xs opacity-70 leading-relaxed">{{ $prog['desc'] }}</p>
                                     </div>
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="nb-badge nb-badge--muted">{{ (int) $pub->topics_count }} lessons</span>
-                                        <span class="nb-badge nb-badge--muted">{{ $pub->level ?? 'Beginner' }}</span>
+                                    <div class="pt-3 border-t border-[#EDF0F7]">
+                                        @auth
+                                            <a href="{{ route('dashboard', ['create' => 1]) }}" class="text-xs font-bold text-[#4255FF] hover:underline">Build Private Notebook →</a>
+                                        @else
+                                            <a href="{{ route('register') }}" class="text-xs font-bold text-[#4255FF] hover:underline">Start with AI Notebook →</a>
+                                        @endauth
                                     </div>
                                 </div>
-
-                                <div class="flex items-center gap-2 pt-3 border-t border-[#EDF0F7]">
-                                    <a href="{{ route('courses.show', $pub) }}" class="nb-btn nb-btn--sm rounded-full flex-1 justify-center">View Course →</a>
-                                    @auth
-                                        <form method="POST" action="{{ route('courses.enroll', $pub) }}" class="flex-1">
-                                            @csrf
-                                            <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Enroll Free</button>
-                                        </form>
-                                    @else
-                                        <a href="{{ route('login') }}" class="nb-btn nb-btn--primary nb-btn--sm rounded-full flex-1 justify-center">Enroll Free</a>
-                                    @endauth
-                                </div>
-                            </article>
-                        @endforeach
-
-                        {{-- Upcoming Structured Programs in This Row --}}
-                        @foreach ($row['upcoming'] as $up)
-                            <article class="nb-overview-card flex flex-col justify-between gap-4 p-5 border-dashed">
-                                <div class="space-y-2">
-                                    <span class="nb-badge nb-badge--muted">Coming Soon</span>
-                                    <h3 class="text-sm font-extrabold leading-snug">{{ $up['title'] }}</h3>
-                                    <p class="text-xs opacity-70 leading-relaxed">{{ $up['desc'] }}</p>
-                                </div>
-                                <div class="pt-2 border-t border-[#EDF0F7]">
-                                    @auth
-                                        <a href="{{ route('dashboard', ['create' => 1]) }}" class="text-xs font-bold text-[#4255FF] hover:underline">Build Private Notebook →</a>
-                                    @else
-                                        <a href="{{ route('register') }}" class="text-xs font-bold text-[#4255FF] hover:underline">Start with AI Notebook →</a>
-                                    @endauth
-                                </div>
-                            </article>
+                            @endif
                         @endforeach
                     </div>
                 </section>
