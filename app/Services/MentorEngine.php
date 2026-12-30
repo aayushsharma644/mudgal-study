@@ -135,14 +135,20 @@ class MentorEngine
             $tone = 'info';
         } elseif ($weakTopics->isNotEmpty()) {
             $topWeak = $weakTopics->first();
+            $wtCourse = $topWeak['topic']->course;
             $headline = 'Weak spot spotted: "' . $topWeak['topic']->topic_title . '" (' . $topWeak['accuracy'] . '% accuracy). Revise it before moving ahead.';
             $actionLabel = 'Revise Weak Topic →';
-            $actionUrl = route('courses.learn', ['course' => $topWeak['topic']->course_id, 'topic' => $topWeak['topic']->id]);
+            $actionUrl = ($wtCourse && $wtCourse->is_official)
+                ? route('courses.learn', ['course' => $topWeak['topic']->course_id, 'topic' => $topWeak['topic']->id])
+                : route('study.show', $topWeak['topic']->course_id);
             $tone = 'warn';
         } elseif ($primaryTarget) {
+            $ptCourse = $primaryTarget->course;
             $headline = 'Today’s focus: complete ' . $todayTargets->count() . ' high-impact ' . ($todayTargets->count() === 1 ? 'lesson' : 'lessons') . ' (~' . $dailyMinutes . ' min) to stay on track.';
             $actionLabel = 'Start Today’s Target →';
-            $actionUrl = route('courses.learn', ['course' => $primaryTarget->course_id, 'topic' => $primaryTarget->id]);
+            $actionUrl = ($ptCourse && $ptCourse->is_official)
+                ? route('courses.learn', ['course' => $primaryTarget->course_id, 'topic' => $primaryTarget->id])
+                : route('study.show', $primaryTarget->course_id);
             $tone = 'brand';
         } else {
             $headline = 'All lessons completed! Take a quick quiz revision or unlock your completion certificate.';

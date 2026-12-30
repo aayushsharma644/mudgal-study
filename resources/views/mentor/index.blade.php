@@ -71,11 +71,16 @@
                 @else
                     <div class="nb-module-card">
                         @foreach ($mentor['today_targets'] as $t)
-                            <a href="{{ route('courses.learn', ['course' => $t->course_id, 'topic' => $t->id]) }}" class="nb-lesson-row no-underline">
+                            @php
+                                $targetUrl = $t->course?->is_official
+                                    ? route('courses.learn', ['course' => $t->course_id, 'topic' => $t->id])
+                                    : route('study.show', $t->course_id);
+                            @endphp
+                            <a href="{{ $targetUrl }}" class="nb-lesson-row no-underline">
                                 <span class="nb-status-circle is-progress">{{ $loop->iteration }}</span>
                                 <div class="min-w-0 flex-1">
                                     <p class="text-sm font-bold truncate">{{ $t->topic_title }}</p>
-                                    <p class="text-[11px] opacity-70 truncate">{{ $t->course?->title }} · {{ $t->unit_name }}</p>
+                                    <p class="text-[11px] opacity-70 truncate">{{ $t->course?->title }} · {{ $t->course?->is_official ? 'Course' : 'Private Notebook' }}</p>
                                 </div>
                                 <span class="nb-badge nb-badge--{{ $t->priority }} shrink-0">{{ ucfirst($t->priority) }}</span>
                             </a>
@@ -95,8 +100,13 @@
                 @else
                     <div class="nb-module-card">
                         @foreach ($mentor['weak_topics'] as $row)
-                            @php $wt = $row['topic']; @endphp
-                            <a href="{{ route('courses.learn', ['course' => $wt->course_id, 'topic' => $wt->id]) }}" class="nb-lesson-row no-underline">
+                            @php
+                                $wt = $row['topic'];
+                                $wtUrl = $wt->course?->is_official
+                                    ? route('courses.learn', ['course' => $wt->course_id, 'topic' => $wt->id])
+                                    : route('study.show', $wt->course_id);
+                            @endphp
+                            <a href="{{ $wtUrl }}" class="nb-lesson-row no-underline">
                                 <span class="nb-status-circle" style="border-color: var(--nb-danger); color: var(--nb-danger);">!</span>
                                 <div class="min-w-0 flex-1">
                                     <p class="text-sm font-bold truncate">{{ $wt->topic_title }}</p>
@@ -118,7 +128,7 @@
                         @foreach ($mentor['course_breakdown'] as $cb)
                             <div class="space-y-1.5">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <a href="{{ route('courses.learn', $cb['course']) }}" class="text-sm font-bold hover:text-[#4255FF] truncate">{{ $cb['course']->title }}</a>
+                                    <a href="{{ $cb['course']->is_official ? route('courses.learn', $cb['course']) : route('study.show', $cb['course']) }}" class="text-sm font-bold hover:text-[#4255FF] truncate">{{ $cb['course']->title }}</a>
                                     <span class="text-xs font-bold text-[#4255FF]">{{ $cb['done'] }}/{{ $cb['total'] }} · {{ $cb['percent'] }}%</span>
                                 </div>
                                 <div class="nb-course-progress">
