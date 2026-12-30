@@ -71,6 +71,8 @@
                     <span class="nb-sidebar-label">New Notebook</span>
                 </a>
 
+                <p class="nb-sidebar__section-label nb-sidebar-label">Study</p>
+
                 <a href="{{ route('dashboard') }}"
                    class="nb-nav-item {{ request()->routeIs('dashboard') && request()->query('tab') !== 'saved' ? 'is-active' : '' }}"
                    title="My Notebooks">
@@ -78,15 +80,6 @@
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                     </span>
                     <span class="nb-sidebar-label">My Notebooks</span>
-                </a>
-
-                <a href="{{ route('mentor.index') }}"
-                   class="nb-nav-item {{ request()->routeIs('mentor.*') ? 'is-active' : '' }}"
-                   title="AI Mentor Daily Coach">
-                    <span class="nb-nav-icon" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z"></path></svg>
-                    </span>
-                    <span class="nb-sidebar-label">AI Mentor</span>
                 </a>
 
                 <a href="{{ route('my-courses.index') }}"
@@ -107,6 +100,15 @@
                     <span class="nb-sidebar-label">Explore Courses</span>
                 </a>
 
+                <a href="{{ route('mentor.index') }}"
+                   class="nb-nav-item {{ request()->routeIs('mentor.*') ? 'is-active' : '' }}"
+                   title="AI Mentor Daily Coach">
+                    <span class="nb-nav-icon" aria-hidden="true">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4 5.7 21l2.3-7.2-6-4.6h7.6z"></path></svg>
+                    </span>
+                    <span class="nb-sidebar-label">AI Mentor</span>
+                </a>
+
                 <a href="{{ route('dashboard', ['tab' => 'saved']) }}"
                    class="nb-nav-item {{ request()->routeIs('dashboard') && request()->query('tab') === 'saved' ? 'is-active' : '' }}"
                    title="Saved & Forked">
@@ -115,6 +117,8 @@
                     </span>
                     <span class="nb-sidebar-label">Saved / Forked</span>
                 </a>
+
+                <p class="nb-sidebar__section-label nb-sidebar-label">Account</p>
 
                 <a href="{{ route('contexts.index') }}"
                    class="nb-nav-item {{ request()->routeIs('contexts.*') ? 'is-active' : '' }}"

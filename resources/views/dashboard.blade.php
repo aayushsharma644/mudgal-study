@@ -45,50 +45,26 @@
         </div>
     @endif
 
-    {{-- Top Greeting & Primary Action --}}
+    {{-- Top Greeting (single clean Preferences button — "+ New Notebook" lives in sidebar) --}}
     <header class="nb-dash__head mb-0">
         <div class="space-y-1.5 min-w-0">
             <h1 class="nb-dash__title">
                 {{ $activeTab === 'saved' ? 'Saved & Forked Notebooks' : 'Welcome back, ' . $firstName }}
             </h1>
             <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#CFD8F2] text-[11px] font-semibold text-[#586380]">{{ $profile->preferred_language }}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#CFD8F2] text-[11px] font-semibold text-[#586380]">{{ $profile->learning_style_label }}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#CFD8F2] text-[11px] font-semibold text-[#586380]">{{ $profile->current_level_label }}</span>
+                <span class="nb-badge nb-badge--muted">{{ $profile->preferred_language }}</span>
+                <span class="nb-badge nb-badge--muted">{{ $profile->learning_style_label }}</span>
+                <span class="nb-badge nb-badge--muted">{{ $profile->current_level_label }}</span>
             </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-            <button type="button" class="nb-btn rounded-full" @click="welcomeOpen = true">Preferences</button>
-            <button type="button" class="nb-btn nb-btn--primary rounded-full px-4" @click="createOpen = true">+ New Notebook</button>
-        </div>
+        <button type="button" class="nb-btn rounded-full shrink-0" @click="welcomeOpen = true">Preferences</button>
     </header>
 
-    {{-- Proactive AI Mentor Check-In Card (instant DB snapshot, zero AI wait) --}}
-    @if (isset($mentor))
-        <section class="nb-overview-card flex flex-wrap items-center justify-between gap-4">
-            <div class="space-y-1 min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="nb-badge">AI Mentor</span>
-                    <span class="nb-badge nb-badge--muted">{{ $mentor['daily_minutes'] }} min/day</span>
-                    @if ($mentor['streak_days'] > 0)
-                        <span class="nb-badge nb-badge--muted">{{ $mentor['streak_days'] }}d streak</span>
-                    @endif
-                    <span class="nb-badge nb-badge--muted">{{ $mentor['readiness_percent'] }}% ready</span>
-                </div>
-                <p class="text-sm font-bold leading-snug">{{ $mentor['headline'] }}</p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <a href="{{ route('mentor.index') }}" class="nb-btn nb-btn--sm rounded-full">Mentor Hub</a>
-                <a href="{{ $mentor['action_url'] }}" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4">{{ $mentor['action_label'] }}</a>
-            </div>
-        </section>
-    @endif
-
-    {{-- Option A 70/30 Focus Hub Grid --}}
+    {{-- Clean 70/30 Focus Hub Grid --}}
     <div class="nb-focus-grid">
-        {{-- Left Column (70%): Continue Studying + My Notebooks + Community Strip --}}
+        {{-- Left Column (70%): Single Merged Hero + Notebooks + Official Courses --}}
         <div class="space-y-6 min-w-0">
-            {{-- Continue Studying Hero Card --}}
+            {{-- Merged Continue Studying + AI Mentor Focus Card --}}
             @if ($lastCourse && $activeTab === 'all')
                 @php
                     $lastTotal = (int) $lastCourse->topics_count;
@@ -100,11 +76,17 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4255FF]">Continue Studying</span>
                             <span class="nb-badge">{{ $lastCourse->goal_type_label }}</span>
+                            @if (isset($mentor) && $mentor['streak_days'] > 0)
+                                <span class="nb-badge nb-badge--muted">{{ $mentor['streak_days'] }}d streak</span>
+                            @endif
                         </div>
                         <h2 class="text-xl font-extrabold text-[#2E3856] truncate">{{ $lastCourse->title }}</h2>
+                        @if (isset($mentor))
+                            <p class="text-xs text-[#586380]">{{ $mentor['headline'] }}</p>
+                        @endif
                         <div class="max-w-sm space-y-1">
                             <div class="flex items-center justify-between text-xs font-semibold text-[#586380]">
-                                <span>{{ $lastMastered }}/{{ $lastTotal }} topics · {{ (int) $lastCourse->sources_count }} sources</span>
+                                <span>{{ $lastMastered }}/{{ $lastTotal }} lessons · {{ (int) $lastCourse->sources_count }} sources</span>
                                 <span class="text-[#2E3856]">{{ $lastPct }}%</span>
                             </div>
                             <div class="nb-progress">
@@ -112,7 +94,10 @@
                             </div>
                         </div>
                     </div>
-                    <a href="{{ route('study.show', $lastCourse) }}" class="nb-btn nb-btn--primary rounded-full h-10 px-5 shrink-0">Resume Studio →</a>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <a href="{{ route('mentor.index') }}" class="nb-btn rounded-full h-10 px-4">Mentor</a>
+                        <a href="{{ route('study.show', $lastCourse) }}" class="nb-btn nb-btn--primary rounded-full h-10 px-5">Resume Studio →</a>
+                    </div>
                 </section>
             @endif
 
@@ -156,13 +141,7 @@
                             </div>
                         </div>
                     @else
-                        <button type="button" class="nb-card nb-card--new" @click="createOpen = true">
-                            <span class="nb-card__plus" aria-hidden="true">+</span>
-                            <div>
-                                <p class="font-bold text-[#2E3856]">Create New Notebook</p>
-                                <p class="text-xs text-[#7A849E] mt-1">Upload PDF, syllabus, PYQ, or notes</p>
-                            </div>
-                        </button>
+                        {{-- Clean notebook grid without duplicate "+ Create New Notebook" tile --}}
                     @endif
 
                     @foreach ($courses as $course)
@@ -250,10 +229,20 @@
                                         <span class="nb-badge nb-badge--muted">{{ (int) $pub->forks_count }} forks</span>
                                     </div>
                                 </div>
-                                <form method="POST" action="{{ route('courses.fork', $pub) }}" class="pt-3 border-t border-[#EDF0F7]">
-                                    @csrf
-                                    <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Fork to My Notebooks</button>
-                                </form>
+                                <div class="flex items-center gap-2 pt-3 border-t border-[#EDF0F7]">
+                                    <a href="{{ route('courses.show', $pub) }}" class="nb-btn nb-btn--sm rounded-full flex-1 justify-center">View Course →</a>
+                                    @if ($pub->is_official)
+                                        <form method="POST" action="{{ route('courses.enroll', $pub) }}" class="flex-1">
+                                            @csrf
+                                            <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Enroll Free</button>
+                                        </form>
+                                    @else
+                                        <form method="POST" action="{{ route('courses.fork', $pub) }}" class="flex-1">
+                                            @csrf
+                                            <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Fork</button>
+                                        </form>
+                                    @endif
+                                </div>
                             </article>
                         @endforeach
                     </div>
@@ -298,18 +287,8 @@
                     <p class="text-xs text-[#586380] leading-relaxed">Generate topic priorities, visual maps, flashcards, and quick quizzes in minutes.</p>
                 </div>
                 <button type="button" class="nb-btn nb-btn--primary rounded-full w-full h-10" @click="createOpen = true">
-                    + Upload &amp; Build Notebook
+                    Upload PDF &amp; Build
                 </button>
-            </div>
-
-            <div class="nb-rail-card">
-                <div class="space-y-1">
-                    <h3 class="text-sm font-extrabold text-[#2E3856]">Community Library</h3>
-                    <p class="text-xs text-[#586380]">Copy ready-made exam notebooks shared by other learners.</p>
-                </div>
-                <a href="{{ route('courses.explore') }}" class="nb-btn rounded-full w-full justify-center">
-                    Explore Public Notebooks →
-                </a>
             </div>
         </aside>
     </div>

@@ -3,6 +3,11 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Course;
+use App\Models\CourseEnrollment;
+use App\Models\Student;
+use App\Models\SyllabusTopic;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,7 +23,22 @@ class RolePortalAuthController extends Controller
             return redirect()->route('teacher.dashboard');
         }
 
-        return view('auth.teacher-login');
+        $deskStats = [
+            'courses' => Course::where('is_official', true)->count(),
+            'lessons' => SyllabusTopic::count(),
+            'enrollments' => CourseEnrollment::count(),
+        ];
+
+        $sampleCourses = Course::where('is_official', true)
+            ->withCount('topics')
+            ->latest('updated_at')
+            ->limit(2)
+            ->get(['id', 'title', 'level', 'visibility']);
+
+        return view('auth.teacher-login', [
+            'deskStats' => $deskStats,
+            'sampleCourses' => $sampleCourses,
+        ]);
     }
     /* END: showTeacherLogin */
 
@@ -69,7 +89,15 @@ class RolePortalAuthController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        return view('auth.admin-login');
+        $opsStats = [
+            'users' => User::count(),
+            'students' => Student::count(),
+            'courses' => Course::count(),
+        ];
+
+        return view('auth.admin-login', [
+            'opsStats' => $opsStats,
+        ]);
     }
     /* END: showAdminLogin */
 
