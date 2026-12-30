@@ -1,5 +1,5 @@
-{{-- START: courses/learn.blade.php - Dedicated Traditional Classroom Video Player (Big 16:9 Player + Right Curriculum Sidebar + AI Notebook Link) --}}
-@extends('layouts.app-notebook', ['switcherCourses' => $switcherCourses, 'activeCourseId' => $course->id, 'hideSidebar' => true])
+{{-- START: courses/learn.blade.php - Pure Traditional Classroom Video Player (Zero Notebook Chrome, Single Slim Bar, Flat Udemy-Style Curriculum) --}}
+@extends('layouts.app-course', ['classroomMode' => true, 'courseTitle' => $course->title, 'backUrl' => route('courses.show', $course)])
 
 @section('title', 'Classroom — ' . $course->title)
 
@@ -28,20 +28,9 @@
          },
      })">
 
-    {{-- MAIN CLASSROOM STAGE: 16:9 Video + Action Bar + Tabs --}}
+    {{-- MAIN CLASSROOM STAGE: Balanced 16:9 Theater Video + Action Bar + Clean Tabs --}}
     <section class="cr-stage">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0 text-xs opacity-75">
-                <a href="{{ route('courses.show', $course) }}" class="hover:underline shrink-0">← Course Overview</a>
-                <span>/</span>
-                <span class="truncate font-semibold">{{ $course->title }}</span>
-            </div>
-            <a href="{{ route('study.show', $course) }}" class="nb-btn nb-btn--sm rounded-full shrink-0">
-                Open in AI Notebook →
-            </a>
-        </div>
-
-        {{-- 16:9 VIDEO PLAYER --}}
+        {{-- BALANCED 16:9 VIDEO STAGE (capped so title + tabs sit cleanly above the fold) --}}
         <div class="cr-video-shell">
             <template x-if="topic && topic.youtube_embed_url">
                 <iframe :src="topic.youtube_embed_url"
@@ -70,7 +59,7 @@
             </template>
         </div>
 
-        {{-- LESSON HEADER + STICKY CONTROLS --}}
+        {{-- LESSON HEADER + PREV / COMPLETE CONTROLS --}}
         <div class="cr-lesson-bar">
             <div class="min-w-0 flex-1">
                 <p class="text-[11px] font-bold uppercase tracking-wide opacity-65 truncate" x-text="topic ? topic.unit_name : ''"></p>
@@ -84,7 +73,7 @@
             </div>
         </div>
 
-        {{-- TABBED CONTENT: Notes & Map | PDF & Books | Flashcards | Ask AI --}}
+        {{-- CLEAN TABS: Notes & Map | PDF & Books | Flashcards | Ask Doubt --}}
         <div class="nb-step-strip" role="tablist" aria-label="Classroom lesson tabs">
             <button type="button" class="nb-step-btn" :class="lessonStep === 'notes' ? 'is-active' : ''" @click="lessonStep = 'notes'">Notes &amp; Map</button>
             <button type="button" class="nb-step-btn" :class="lessonStep === 'resources' ? 'is-active' : ''" @click="lessonStep = 'resources'">PDF &amp; Books</button>
@@ -108,10 +97,10 @@
                 <div x-ref="mermaidCanvas"></div>
             </div>
             <article class="nb-markdown nb-md-rendered" x-html="renderedLessonHtml"></article>
-            <div x-show="!renderedLessonHtml" x-cloak class="nb-empty">Click any lesson in the curriculum panel to load notes.</div>
+            <div x-show="!renderedLessonHtml" x-cloak class="nb-empty">Click any lesson in Course Content to load notes.</div>
         </div>
 
-        {{-- Tab 2: PDF Notes & Recommended Links --}}
+        {{-- Tab 2: PDF Notes & Recommended Textbooks --}}
         <div x-show="!loadingTopic && lessonStep === 'resources'" x-cloak class="space-y-3">
             <template x-if="topic && topic.notes_pdf_url">
                 <div class="nb-overview-card flex flex-wrap items-center justify-between gap-2">
@@ -122,6 +111,7 @@
                     <a :href="topic.notes_pdf_url" target="_blank" rel="noopener noreferrer" class="nb-btn nb-btn--primary nb-btn--sm rounded-full">Open PDF ↗</a>
                 </div>
             </template>
+
             <div class="nb-overview-card space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <p class="text-sm font-extrabold">Recommended Textbooks &amp; Chapters</p>
@@ -135,9 +125,6 @@
                             <p class="text-[11px] opacity-75">{{ $book['chapters'] }}</p>
                         </div>
                     @endforeach
-                </div>
-                <div class="pt-1">
-                    <a href="{{ route('study.show', $course) }}" class="nb-btn nb-btn--sm rounded-full inline-flex">Open Full Books &amp; Videos in AI Studio →</a>
                 </div>
             </div>
         </div>
@@ -160,7 +147,7 @@
 
         {{-- Tab 4: Inline AI Doubt Solver --}}
         <div x-show="!loadingTopic && lessonStep === 'doubt'" x-cloak class="nb-overview-card space-y-3">
-            <p class="text-sm font-bold">Ask Your AI Professor About This Lesson</p>
+            <p class="text-sm font-bold">Ask a Doubt About This Lesson</p>
             <form class="flex flex-wrap gap-2" @submit.prevent="askDoubt()">
                 <input type="text" x-model="doubtInput" placeholder="e.g., Explain this step in simple Hinglish…" class="nb-input flex-1 min-w-[200px]">
                 <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4" :disabled="askingDoubt || !topic">
@@ -174,8 +161,8 @@
         </div>
     </section>
 
-    {{-- RIGHT CURRICULUM SIDEBAR --}}
-    <aside class="cr-curriculum">
+    {{-- RIGHT FLAT UDEMY-STYLE CURRICULUM SIDEBAR --}}
+    <aside class="cr-curriculum cr-curriculum--flat">
         <div class="nb-pane__head">
             <div>
                 <h2 class="nb-pane__title">Course Content</h2>
@@ -186,34 +173,34 @@
             @endif
         </div>
 
-        <div class="px-4 pt-3 pb-2">
+        <div class="px-4 pt-3 pb-2 border-b border-[#E2E7F0]">
             <div class="nb-course-progress">
                 <div class="nb-course-progress__fill" :style="'width: ' + masteryPercent + '%'"></div>
             </div>
         </div>
 
-        <div class="nb-pane__body space-y-3 pt-2">
+        <div class="nb-pane__body p-0">
             @foreach ($groupedUnits as $unitName => $unitTopics)
-                <div class="nb-module-card" x-data="{ open: true }">
-                    <button type="button" class="nb-module-card__head w-full text-left cursor-pointer border-0" @click="open = !open">
-                        <div class="min-w-0">
-                            <p class="text-[10px] font-bold uppercase tracking-wide opacity-65">Module {{ $loop->iteration }}</p>
-                            <p class="text-xs font-extrabold truncate">{{ $unitName }}</p>
+                <div class="cr-flat-module" x-data="{ open: true }">
+                    <button type="button" class="cr-flat-module__head" @click="open = !open">
+                        <div class="min-w-0 text-left">
+                            <p class="text-[10px] font-bold uppercase tracking-wide text-[#4255FF]">Module {{ $loop->iteration }}</p>
+                            <p class="text-xs font-extrabold leading-snug">{{ $unitName }}</p>
                         </div>
                         <span class="nb-badge nb-badge--muted shrink-0">{{ $unitTopics->count() }}</span>
                     </button>
                     <div x-show="open">
                         @foreach ($unitTopics as $item)
                             <button type="button"
-                                    class="nb-lesson-row"
+                                    class="cr-flat-lesson"
                                     :class="topic && topic.id === {{ $item->id }} ? 'is-active' : ''"
                                     @click="selectTopic({{ $item->id }}); lessonStep = 'notes'">
                                 <span class="nb-status-circle"
                                       :class="isTopicMastered({{ $item->id }}) ? 'is-done' : (isTopicInProgress({{ $item->id }}) ? 'is-progress' : '')"
                                       x-text="isTopicMastered({{ $item->id }}) ? '✓' : '{{ $loop->iteration }}'"></span>
-                                <div class="min-w-0 flex-1">
-                                    <p class="text-xs font-semibold truncate">{{ $item->topic_title }}</p>
-                                    <p class="text-[10px] opacity-65">
+                                <div class="min-w-0 flex-1 text-left">
+                                    <p class="text-xs font-semibold leading-snug">{{ $item->topic_title }}</p>
+                                    <p class="text-[10px] opacity-65 mt-0.5">
                                         @if ($item->video_url) Video @else Notes @endif
                                         @if ($item->duration_minutes) · {{ $item->duration_minutes }}m @endif
                                     </p>

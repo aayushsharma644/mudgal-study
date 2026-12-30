@@ -1,5 +1,5 @@
 {{-- START: courses/my-courses.blade.php - Enrolled Traditional Courses Dashboard (Light + Dark Mode compatible) --}}
-@extends('layouts.app-notebook', ['switcherCourses' => $switcherCourses])
+@extends('layouts.app-course')
 
 @section('title', 'My Courses — Mudgal-Study')
 

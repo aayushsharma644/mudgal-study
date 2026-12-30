@@ -1,5 +1,5 @@
 # STATE.md — Mudgal-Study
-- **Completed:** Added **Recommended Textbooks & Exact Chapters** (`Course::recommended_books` accessor, zero migration) on both **`/courses/{id}`** (visible before enrolling) and **`/courses/{id}/learn` → `PDF & Books` tab** (covers CSME 101A–104A, DBMS, and GATE OS). `php -l` clean & views cleared.
-- **Modified:** `app/Models/Course.php`, `resources/views/courses/show.blade.php`, `resources/views/courses/learn.blade.php`, `STATE.md`.
-- **Next Pending:** Hard-refresh `/courses/4` & `/courses/4/learn` (`PDF & Books` tab); redeploy latest `main` on Render.com.
+- **Completed:** 100% separated **Traditional Courses** (`layouts/app-course.blade.php`) from **Personal AI Notebooks** (`layouts/app-notebook.blade.php`): removed all Notebook chrome (`← Notebooks`, notebook switcher, `+ Create notebook`, `Open in AI Notebook`) from `/courses/{id}`, `/courses/{id}/learn`, and `/my-courses`. Polished Classroom Player (`/courses/{id}/learn`): single slim header bar, balanced `max-h-[58vh]` 16:9 video stage, wider flat Udemy-style `Course Content` sidebar (`365px`, wrapping titles, zero nested boxes). `php -l` clean, `npm run build` exit 0.
+- **Modified:** `resources/views/layouts/app-course.blade.php`, `resources/views/courses/show.blade.php`, `resources/views/courses/learn.blade.php`, `resources/views/courses/my-courses.blade.php`, `resources/css/notebook-studio.css`, `STATE.md`.
+- **Next Pending:** Hard-refresh `/courses/4/learn` & `/courses/4`; redeploy latest `main` on Render.com.
 - **Ports:** Laravel `http://127.0.0.1:8082` | Python FastAPI `http://127.0.0.1:8001`.

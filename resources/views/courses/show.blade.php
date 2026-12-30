@@ -1,5 +1,5 @@
 {{-- START: courses/show.blade.php - Dedicated Traditional Course Details & Curriculum Landing Page (Udemy/Coursera/PW style, Light + Dark Mode) --}}
-@extends(auth()->check() ? 'layouts.app-notebook' : 'layouts.public', auth()->check() ? ['switcherCourses' => $switcherCourses, 'hideSidebar' => true] : [])
+@extends(auth()->check() ? 'layouts.app-course' : 'layouts.public')
 
 @section('title', $course->title . ' — Mudgal-Study')
 
@@ -241,9 +241,6 @@
 
                     <a href="{{ route('courses.learn', $course) }}" class="nb-btn nb-btn--primary w-full rounded-full">
                         {{ $progressPercent > 0 ? 'Continue Classroom →' : 'Start Learning →' }}
-                    </a>
-                    <a href="{{ route('study.show', $course) }}" class="nb-btn w-full rounded-full">
-                        Open AI Notebook Studio
                     </a>
                     @if ($progressPercent >= 100)
                         <a href="{{ route('courses.certificate', $course) }}" class="nb-btn w-full rounded-full">
