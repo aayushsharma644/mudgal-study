@@ -1,35 +1,32 @@
-{{-- START: courses/learn.blade.php - Laracasts + Khan Academy Style Classroom Player (Collapsible Left Drawer, Dark Video Theater + Action Bar, 2-Col Reading Area) --}}
+{{-- START: courses/learn.blade.php - Option B Warm Editorial Classroom (Reactive studioWorkspace getters, Warm Ivory/Indigo/Amber mood, Exam-Cracker Soul) --}}
 @extends('layouts.app-course', ['classroomMode' => true, 'courseTitle' => $course->title, 'backUrl' => route('courses.show', $course)])
 
 @section('title', 'Classroom — ' . $course->title)
 
 @section('content')
-<div class="lc-shell"
-     x-data="{
-         sidebarOpen: window.innerWidth >= 1024,
-         ...studioWorkspace({
-             courseId: {{ $course->id }},
-             csrfToken: '{{ csrf_token() }}',
-             preferredLanguage: @js($profile?->preferred_language ?? 'Hinglish'),
-             learningStyle: @js($profile?->learning_style ?? 'visual_diagrams'),
-             initialTopicId: {{ $activeTopic?->id ?? 'null' }},
-             initialMastery: {{ $masteryPercent }},
-             masteredCount: {{ $masteredCount }},
-             totalTopics: {{ $totalTopics }},
-             weightageBreakdown: @js($weights),
-             topicStatuses: @js($topics->pluck('status', 'id')),
-             orderedTopicIds: @js($topics->pluck('id')->values()),
-             routes: {
-                 topicLoad: '{{ route('workspace.topic.load', [$course, '__TOPIC__']) }}',
-                 topicRegenerate: '{{ route('workspace.topic.regenerate', [$course, '__TOPIC__']) }}',
-                 topicStatus: '{{ route('workspace.topic.status', [$course, '__TOPIC__']) }}',
-                 topicDoubt: '{{ route('workspace.topic.doubt', [$course, '__TOPIC__']) }}',
-                 topicFlashcards: '{{ route('workspace.topic.flashcards', [$course, '__TOPIC__']) }}',
-                 studyPlan: '{{ route('workspace.study-plan', $course) }}',
-                 updatePreferences: '{{ route('profile.preferences.update') }}',
-             },
-         }),
-     }">
+<div class="lc-shell lc-shell--editorial"
+     x-data="studioWorkspace({
+         courseId: {{ $course->id }},
+         csrfToken: '{{ csrf_token() }}',
+         preferredLanguage: @js($profile?->preferred_language ?? 'Hinglish'),
+         learningStyle: @js($profile?->learning_style ?? 'visual_diagrams'),
+         initialTopicId: {{ $activeTopic?->id ?? 'null' }},
+         initialMastery: {{ $masteryPercent }},
+         masteredCount: {{ $masteredCount }},
+         totalTopics: {{ $totalTopics }},
+         weightageBreakdown: @js($weights),
+         topicStatuses: @js($topics->pluck('status', 'id')),
+         orderedTopicIds: @js($topics->pluck('id')->values()),
+         routes: {
+             topicLoad: '{{ route('workspace.topic.load', [$course, '__TOPIC__']) }}',
+             topicRegenerate: '{{ route('workspace.topic.regenerate', [$course, '__TOPIC__']) }}',
+             topicStatus: '{{ route('workspace.topic.status', [$course, '__TOPIC__']) }}',
+             topicDoubt: '{{ route('workspace.topic.doubt', [$course, '__TOPIC__']) }}',
+             topicFlashcards: '{{ route('workspace.topic.flashcards', [$course, '__TOPIC__']) }}',
+             studyPlan: '{{ route('workspace.study-plan', $course) }}',
+             updatePreferences: '{{ route('profile.preferences.update') }}',
+         },
+     })">
 
     {{-- Mobile Backdrop for Left Curriculum Drawer --}}
     <div x-show="sidebarOpen" x-cloak class="lc-backdrop lg:hidden" @click="sidebarOpen = false"></div>
@@ -151,7 +148,7 @@
             </div>
         </div>
 
-        {{-- DEDICATED ACTION BAR DIRECTLY UNDER VIDEO (Laracasts Pattern: < Prev | Mark Complete / Quick Jumps | Next >) --}}
+        {{-- CLEAN ACTION BAR (Zero duplicate tab buttons!) --}}
         <div class="lc-action-bar">
             <button type="button"
                     class="nb-btn nb-btn--sm rounded-full shrink-0"
@@ -160,21 +157,13 @@
                 ← Prev
             </button>
 
-            <div class="flex flex-wrap items-center justify-center gap-2">
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline text-xs font-semibold opacity-65"
+                      x-text="currentTopicIndex >= 0 ? ('Lesson ' + (currentTopicIndex + 1) + ' of ' + orderedTopicIds.length) : ''"></span>
                 <button type="button"
-                        class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4"
+                        class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-5"
                         @click="completeAndNext()">
-                    <span x-text="nextTopicId ? '✓ Mark Complete & Next' : '✓ Finish Course'"></span>
-                </button>
-                <button type="button"
-                        class="nb-btn nb-btn--sm rounded-full hidden sm:inline-flex"
-                        @click="lessonStep = 'doubt'">
-                    Ask AI Doubt
-                </button>
-                <button type="button"
-                        class="nb-btn nb-btn--sm rounded-full hidden sm:inline-flex"
-                        @click="lessonStep = 'flashcards'">
-                    Flashcards
+                    <span x-text="nextTopicId ? '✓ Mark Complete & Next →' : '✓ Finish Course'"></span>
                 </button>
             </div>
 
@@ -212,6 +201,13 @@
                         <span class="opacity-65">Instructor</span>
                         <span class="font-bold">{{ $course->user?->name ?? 'Mudgal Faculty' }}</span>
                     </div>
+                </div>
+
+                <div class="lc-teacher-tip">
+                    <p class="lc-teacher-tip__label">Exam-Cracker Tip</p>
+                    <p class="text-xs leading-relaxed opacity-85">
+                        Watch the concept first, then switch to <strong>Notes &amp; Map</strong> for the 10-mark answer structure, and test yourself with <strong>Flashcards</strong> before moving on.
+                    </p>
                 </div>
 
                 <div class="nb-overview-card p-3.5 space-y-1">
@@ -293,18 +289,26 @@
                     </div>
                 </div>
 
-                {{-- Tab 4: Inline AI Doubt Solver --}}
-                <div x-show="!loadingTopic && lessonStep === 'doubt'" x-cloak class="nb-overview-card space-y-3">
-                    <p class="text-sm font-bold">Ask a Doubt About This Lesson</p>
+                {{-- Tab 4: Inline AI Doubt Solver (With Quick Starter Prompts!) --}}
+                <div x-show="!loadingTopic && lessonStep === 'doubt'" x-cloak class="nb-overview-card space-y-4 p-5">
+                    <div class="space-y-1">
+                        <p class="text-sm font-extrabold">Ask Your AI Professor About This Lesson</p>
+                        <p class="text-xs opacity-70">Instant Hinglish/English explanations grounded in this exact topic.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" class="nb-btn nb-btn--sm rounded-full text-xs" @click="doubtInput = 'Explain this topic in simple Hinglish with a real-life example'; askDoubt()">Simple Hinglish me samjhao</button>
+                        <button type="button" class="nb-btn nb-btn--sm rounded-full text-xs" @click="doubtInput = 'Write a full 10-mark university exam answer with headings and diagram points'; askDoubt()">10-mark answer format</button>
+                        <button type="button" class="nb-btn nb-btn--sm rounded-full text-xs" @click="doubtInput = 'Give me 3 most likely exam questions from this topic'; askDoubt()">Likely exam questions</button>
+                    </div>
                     <form class="flex flex-wrap gap-2" @submit.prevent="askDoubt()">
-                        <input type="text" x-model="doubtInput" placeholder="e.g., Explain this step in simple Hinglish…" class="nb-input flex-1 min-w-[200px]">
-                        <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4" :disabled="askingDoubt || !topic">
-                            <span x-show="!askingDoubt">Ask</span>
+                        <input type="text" x-model="doubtInput" placeholder="Or type your own doubt here…" class="nb-input flex-1 min-w-[200px]">
+                        <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-5" :disabled="askingDoubt || !topic">
+                            <span x-show="!askingDoubt">Ask Professor →</span>
                             <span x-show="askingDoubt" x-cloak>Thinking…</span>
                         </button>
                     </form>
                     <template x-if="doubtResponse">
-                        <div class="p-3 rounded-xl bg-[#EEF0FF] text-[#2E3856] text-sm leading-relaxed" x-text="typeof doubtResponse === 'string' ? doubtResponse : (doubtResponse.answer || JSON.stringify(doubtResponse))"></div>
+                        <div class="p-4 rounded-xl bg-[#EEF0FF] text-[#2E3856] text-sm leading-relaxed" x-text="typeof doubtResponse === 'string' ? doubtResponse : (doubtResponse.answer || JSON.stringify(doubtResponse))"></div>
                     </template>
                 </div>
             </div>

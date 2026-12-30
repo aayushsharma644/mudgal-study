@@ -25,6 +25,7 @@ document.addEventListener('alpine:init', () => {
         routes: config.routes,
 
         drawerOpen: false,
+        sidebarOpen: window.innerWidth >= 1024,
         activeTab: 'lesson',
         diagramZoomed: false,
         chartType: 'doughnut',
@@ -341,8 +342,8 @@ document.addEventListener('alpine:init', () => {
         },
         /* START: Course Player Navigation Helpers (Prev / Next / Complete & Next / Progress) */
         get currentTopicIndex() {
-            if (!this.topic) return -1;
-            return this.orderedTopicIds.indexOf(this.topic.id);
+            if (!this.topic || !Array.isArray(this.orderedTopicIds)) return -1;
+            return this.orderedTopicIds.findIndex((id) => Number(id) === Number(this.topic.id));
         },
 
         get prevTopicId() {
