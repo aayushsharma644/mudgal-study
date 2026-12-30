@@ -129,25 +129,25 @@
         <div class="nb-alert nb-alert--success">{{ session('status') }}</div>
     @endif
 
-    <div class="nb-dash__head mb-0">
-        <div class="space-y-1">
-            @if ($activePillar)
-                <a href="{{ route('courses.explore') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4255FF] hover:underline mb-1">
-                    ← All 3 Categories
-                </a>
-                <h1 class="nb-dash__title">{{ $activePillar['title'] }}</h1>
-                <p class="nb-dash__sub">{{ $activePillar['subtitle'] }}</p>
-            @else
-                <h1 class="nb-dash__title">Courses</h1>
-                <p class="nb-dash__sub">Choose a category to explore structured courses with lectures, notes, PYQs, and certificates.</p>
-            @endif
-        </div>
-
-        @auth
-            <a href="{{ route('my-courses.index') }}" class="nb-btn rounded-full shrink-0">My Courses →</a>
+    <div class="text-center max-w-2xl mx-auto space-y-2">
+        @if ($activePillar)
+            <a href="{{ route('courses.explore') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4255FF] hover:underline mb-1">
+                ← All 3 Categories
+            </a>
+            <h1 class="nb-dash__title text-center">{{ $activePillar['title'] }}</h1>
+            <p class="nb-dash__sub text-center">{{ $activePillar['subtitle'] }}</p>
         @else
-            <a href="{{ route('register') }}" class="ed-btn-primary shrink-0">Create Free Account →</a>
-        @endauth
+            <h1 class="nb-dash__title text-center">Courses</h1>
+            <p class="nb-dash__sub text-center">Choose a category to explore structured courses with lectures, notes, PYQs, and certificates.</p>
+        @endif
+
+        <div class="pt-2 flex justify-center">
+            @auth
+                <a href="{{ route('my-courses.index') }}" class="nb-btn rounded-full px-5">My Courses →</a>
+            @else
+                <a href="{{ route('register') }}" class="ed-btn-primary">Create Free Account →</a>
+            @endauth
+        </div>
     </div>
 
     {{-- LEVEL 1: Strictly 3 Clean Tall Category Cards --}}
@@ -277,14 +277,14 @@
         <div class="space-y-9">
             @foreach ($activePillar['rows'] as $row)
                 <section class="space-y-4">
-                    <div class="flex flex-wrap items-end justify-between gap-2 pb-2 border-b border-[#E2E7F0]">
-                        <div>
-                            <h2 class="text-lg sm:text-xl font-extrabold">{{ $row['heading'] }}</h2>
-                            <p class="text-xs sm:text-sm opacity-70 mt-0.5">{{ $row['sub'] }}</p>
+                    <div class="rounded-2xl bg-[#EEF0FF] border border-[#CFD8F2] px-5 py-4 text-center space-y-1.5" style="background-color: var(--nb-brand-soft, #EEF0FF); border-color: var(--nb-border-strong, #CFD8F2);">
+                        <h2 class="text-lg sm:text-xl font-extrabold">{{ $row['heading'] }}</h2>
+                        <p class="text-xs sm:text-sm opacity-75">{{ $row['sub'] }}</p>
+                        <div class="pt-0.5 flex justify-center">
+                            <span class="nb-badge">
+                                {{ $row['courses']->count() }} live
+                            </span>
                         </div>
-                        <span class="nb-badge nb-badge--muted">
-                            {{ $row['courses']->count() }} live
-                        </span>
                     </div>
 
                     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
