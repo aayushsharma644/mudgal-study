@@ -1936,20 +1936,52 @@
 .cr-stage {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.cr-stage:hover {
+    scrollbar-color: #CBD5E1 transparent;
+}
+
+.cr-stage::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cr-stage::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.cr-stage::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 9999px;
+}
+
+.cr-stage:hover::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
 }
 
 .cr-video-shell {
-    aspect-ratio: 16 / 9;
-    max-height: 56vh;
-    min-height: 260px;
+    position: relative;
     width: 100%;
     flex-shrink: 0;
     border-radius: 16px;
     overflow: hidden;
-    background-color: #18191C;
+    background-color: #111318;
     border: 1px solid var(--nb-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cr-video-shell > iframe {
+    aspect-ratio: 16 / 9;
+    width: min(100%, calc(54vh * 16 / 9));
+    max-height: 54vh;
+    height: auto;
+    display: block;
 }
 
 .cr-lesson-bar,
