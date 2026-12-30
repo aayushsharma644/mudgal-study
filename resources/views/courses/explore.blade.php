@@ -54,7 +54,7 @@
     $showListing = $activePillar !== null || $search !== '';
 @endphp
 
-<main class="nb-dash space-y-6">
+<main class="nb-dash min-h-[calc(100vh-96px)] flex flex-col justify-start py-8 sm:py-10 space-y-8">
     @if (session('status'))
         <div class="nb-alert nb-alert--success">{{ session('status') }}</div>
     @endif
@@ -82,29 +82,32 @@
 
     {{-- LEVEL 1: Strictly 3 Clean Category Cards --}}
     @if (! $showListing)
-        <section class="grid gap-5 md:grid-cols-3">
+        <section class="grid gap-6 md:grid-cols-3">
             @foreach ($pillars as $key => $pillar)
                 <a href="{{ route('courses.explore', ['goal_type' => $key]) }}"
-                   class="nb-overview-card flex flex-col justify-between gap-5 p-6 no-underline transition hover:border-[#4255FF] hover:shadow-md">
+                   class="nb-overview-card flex flex-col justify-between gap-8 p-7 sm:p-8 min-h-[270px] no-underline transition hover:border-[#4255FF] hover:shadow-md">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3">
-                            <span class="nb-icon-badge w-11 h-11 rounded-2xl">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $pillar['icon'] !!}</svg>
+                            <span class="nb-icon-badge w-12 h-12 rounded-2xl">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $pillar['icon'] !!}</svg>
                             </span>
                             <span class="nb-badge {{ $pillar['count'] > 0 ? '' : 'nb-badge--muted' }}">
                                 {{ $pillar['count'] > 0 ? $pillar['count'] . ' ' . ($pillar['count'] === 1 ? 'course' : 'courses') : 'Coming Soon' }}
                             </span>
                         </div>
-                        <div class="space-y-1.5">
+                        <div class="space-y-2">
                             <h2 class="text-xl font-extrabold leading-snug">{{ $pillar['title'] }}</h2>
                             <p class="text-sm opacity-75 leading-relaxed">{{ $pillar['subtitle'] }}</p>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#EDF0F7]">
-                        @foreach (array_slice($pillar['subs'], 0, 4) as $subLabel)
-                            <span class="nb-badge nb-badge--muted">{{ $subLabel }}</span>
-                        @endforeach
+                    <div class="space-y-3 pt-4 border-t border-[#EDF0F7]">
+                        <div class="flex flex-wrap gap-1.5">
+                            @foreach (array_slice($pillar['subs'], 0, 4) as $subLabel)
+                                <span class="nb-badge nb-badge--muted">{{ $subLabel }}</span>
+                            @endforeach
+                        </div>
+                        <p class="text-xs font-bold text-[#4255FF]">Browse category →</p>
                     </div>
                 </a>
             @endforeach
@@ -119,6 +122,25 @@
                    class="nb-input flex-1 min-w-[200px]">
             <button type="submit" class="nb-btn nb-btn--primary rounded-full px-5">Search</button>
         </form>
+
+        {{-- How Official Courses Work Strip (gives balanced vertical rhythm) --}}
+        <section class="grid gap-5 md:grid-cols-3 pt-2">
+            <div class="nb-overview-card p-6 space-y-1.5">
+                <p class="text-xs font-extrabold uppercase tracking-wide text-[#4255FF]">01 · Structured Modules</p>
+                <h3 class="text-base font-extrabold">Syllabus &amp; PYQ Aligned</h3>
+                <p class="text-sm opacity-75 leading-relaxed">Every course breaks down into modules, high-priority topics, and unit weightage matching real university &amp; exam papers.</p>
+            </div>
+            <div class="nb-overview-card p-6 space-y-1.5">
+                <p class="text-xs font-extrabold uppercase tracking-wide text-[#4255FF]">02 · Classroom Player</p>
+                <h3 class="text-base font-extrabold">Video + Notes + Diagrams</h3>
+                <p class="text-sm opacity-75 leading-relaxed">Watch curated 16:9 lectures alongside Hinglish/English revision notes, visual concept maps, and solved numericals.</p>
+            </div>
+            <div class="nb-overview-card p-6 space-y-1.5">
+                <p class="text-xs font-extrabold uppercase tracking-wide text-[#4255FF]">03 · Private AI Companion</p>
+                <h3 class="text-base font-extrabold">Instant Doubt Solving</h3>
+                <p class="text-sm opacity-75 leading-relaxed">Ask questions anytime, generate flashcards &amp; quizzes, and keep your own personal notebooks 100% private.</p>
+            </div>
+        </section>
     @else
         {{-- LEVEL 2: Sub-Category Chips + Matching Official Courses --}}
         @if ($activePillar)
