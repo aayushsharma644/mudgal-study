@@ -219,8 +219,9 @@
             <div class="lc-tabs-col min-w-0 space-y-3">
                 <div class="cr-tabs" role="tablist" aria-label="Classroom lesson tabs">
                     <button type="button" class="cr-tab" :class="lessonStep === 'notes' ? 'is-active' : ''" @click="lessonStep = 'notes'">Notes &amp; Map</button>
-                    <button type="button" class="cr-tab" :class="lessonStep === 'resources' ? 'is-active' : ''" @click="lessonStep = 'resources'">PDF &amp; Books</button>
+                    <button type="button" class="cr-tab" :class="lessonStep === 'quiz' ? 'is-active' : ''" @click="lessonStep = 'quiz'">Quiz / DPP</button>
                     <button type="button" class="cr-tab" :class="lessonStep === 'flashcards' ? 'is-active' : ''" @click="lessonStep = 'flashcards'">Flashcards</button>
+                    <button type="button" class="cr-tab" :class="lessonStep === 'resources' ? 'is-active' : ''" @click="lessonStep = 'resources'">PDF &amp; Books</button>
                     <button type="button" class="cr-tab" :class="lessonStep === 'doubt' ? 'is-active' : ''" @click="lessonStep = 'doubt'">Ask AI Doubt</button>
                 </div>
 
@@ -272,36 +273,101 @@
                     </div>
                 </div>
 
-                {{-- Tab 3: Flashcards --}}
-                <div x-show="!loadingTopic && lessonStep === 'flashcards'" x-cloak class="lc-editorial-card space-y-3 p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+                {{-- Tab: Practice Quiz / DPP --}}
+                <div x-show="!loadingTopic && lessonStep === 'quiz'" x-cloak class="lc-editorial-card space-y-4 p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E8E2D5]">
+                        <div>
+                            <p class="text-sm font-extrabold">Practice Quiz (DPP)</p>
+                            <p class="text-xs opacity-70">Test your understanding of this lesson with exam-level MCQs.</p>
+                        </div>
+                        <button type="button" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4" @click="loadQuizQuestion()" :disabled="quizLoading || !topic">
+                            <span x-show="!quizLoading" x-text="quizQuestion ? 'Next Question →' : 'Start Quiz →'"></span>
+                            <span x-show="quizLoading" x-cloak>Generating…</span>
+                        </button>
+                    </div>
+
+                    <template x-if="!quizQuestion && !quizLoading">
+                        <div class="text-center py-6 space-y-2">
+                            <p class="text-sm font-bold">Ready to test yourself?</p>
+                            <p class="text-xs opacity-70">Click <strong>Start Quiz →</strong> to get an exam-pattern MCQ with instant explanation.</p>
+                        </div>
+                    </template>
+
+                    <template x-if="quizQuestion">
+                        <div class="space-y-3">
+                            <p class="text-sm font-extrabold leading-relaxed" x-text="quizQuestion.question"></p>
+                            <div class="space-y-2">
+                                <template x-for="(opt, idx) in (quizQuestion.options || [])" :key="idx">
+                                    <button type="button"
+                                            class="lc-quiz-opt"
+                                            :class="quizSelected === opt ? (quizCorrect === true ? 'is-correct' : (quizCorrect === false ? 'is-wrong' : 'is-selected')) : ''"
+                                            :disabled="quizSubmitting"
+                                            @click="submitQuizOption(opt)">
+                                        <span class="lc-quiz-opt__key" x-text="String.fromCharCode(65 + idx)"></span>
+                                        <span class="text-left flex-1" x-text="opt"></span>
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template x-if="quizFeedback">
+                        <div class="p-4 rounded-xl text-sm leading-relaxed border"
+                             :class="quizCorrect ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]' : 'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]'">
+                            <p class="font-extrabold text-xs uppercase tracking-wide mb-1" x-text="quizCorrect ? 'Correct ✓' : 'Explanation'"></p>
+                            <div class="nb-md-rendered" x-html="renderMdText(quizFeedback)"></div>
+                        </div>
+                    </template>
+                </div>
+
+                {{-- Tab 3: Interactive Click-to-Flip Flashcards Deck --}}
+                <div x-show="!loadingTopic && lessonStep === 'flashcards'" x-cloak class="lc-editorial-card space-y-4 p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E8E2D5]">
                         <div>
                             <p class="text-sm font-extrabold">Active Recall Flashcards</p>
-                            <p class="text-xs opacity-70">Generate instant memory cards from this exact lesson.</p>
+                            <p class="text-xs opacity-70" x-text="flashcards.length > 0 ? ('Card ' + (currentCardIdx + 1) + ' of ' + flashcards.length + ' · ' + knownCardCount + ' mastered') : 'Click any card to flip between question & answer.'"></p>
                         </div>
                         <button type="button" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4" @click="generateFlashcards()" :disabled="loadingFlashcards || !topic">
-                            <span x-show="!loadingFlashcards">Generate Flashcards</span>
+                            <span x-show="!loadingFlashcards" x-text="flashcards.length > 0 ? 'Regenerate Deck' : 'Generate Flashcards'"></span>
                             <span x-show="loadingFlashcards" x-cloak>Creating…</span>
                         </button>
                     </div>
-                    <div class="grid sm:grid-cols-2 gap-2.5">
-                        <template x-for="(card, idx) in flashcards" :key="idx">
-                            <div class="p-3.5 rounded-xl border border-[#E6DFD1] bg-white/75">
-                                <p class="text-xs font-bold text-[#4255FF]" x-text="card.front || card.question"></p>
-                                <p class="text-xs opacity-80 mt-1.5" x-text="card.back || card.answer"></p>
+
+                    <template x-if="flashcards.length > 0">
+                        <div class="space-y-4">
+                            <button type="button"
+                                    class="lc-flip-card"
+                                    :class="cardFlipped ? 'is-flipped' : ''"
+                                    @click="cardFlipped = !cardFlipped">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-60"
+                                      x-text="cardFlipped ? 'Answer — click to flip back' : 'Question — click to reveal answer'"></span>
+                                <span class="text-base sm:text-lg font-extrabold leading-relaxed max-w-xl"
+                                      x-text="cardFlipped ? (flashcards[currentCardIdx]?.back || flashcards[currentCardIdx]?.answer) : (flashcards[currentCardIdx]?.front || flashcards[currentCardIdx]?.question)"></span>
+                            </button>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="prevCard()">← Prev</button>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="rateCard(false)">Review Again</button>
+                                    <button type="button" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-4" @click="rateCard(true)">Got It ✓</button>
+                                </div>
+                                <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="nextCard()">Next →</button>
                             </div>
-                        </template>
-                    </div>
+                        </div>
+                    </template>
                 </div>
 
-                {{-- Tab 4: Rich AI Doubt Solver with Quick Prompt Chips --}}
+                {{-- Tab 4: Multi-Turn Formatted AI Doubt Chat Thread --}}
                 <div x-show="!loadingTopic && lessonStep === 'doubt'" x-cloak class="lc-editorial-card space-y-4 p-5 sm:p-6">
-                    <div class="space-y-1">
-                        <p class="text-sm font-extrabold">Ask Your AI Professor About This Lesson</p>
-                        <p class="text-xs opacity-70">Get instant step-by-step explanations in {{ $profile?->preferred_language ?? 'Hinglish' }} — tailored for your exam.</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E8E2D5]">
+                        <div class="space-y-0.5">
+                            <p class="text-sm font-extrabold">AI Professor Doubt Chat</p>
+                            <p class="text-xs opacity-70">Follow-up thread saved for this lesson in {{ $profile?->preferred_language ?? 'Hinglish' }}.</p>
+                        </div>
+                        <button x-show="doubtMessages.length > 0" x-cloak type="button" class="nb-btn nb-btn--sm rounded-full" @click="clearDoubtThread()">Clear</button>
                     </div>
 
-                    {{-- Quick Starter Prompt Chips (eliminates blank empty-box feel) --}}
+                    {{-- Quick Starter Prompt Chips --}}
                     <div class="flex flex-wrap gap-2">
                         <button type="button"
                                 class="lc-prompt-chip"
@@ -320,18 +386,30 @@
                         </button>
                     </div>
 
+                    {{-- Formatted Conversation Thread --}}
+                    <div x-show="doubtMessages.length > 0" x-cloak class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                        <template x-for="(m, i) in doubtMessages" :key="i">
+                            <div class="lc-doubt-msg" :class="m.role === 'user' ? 'is-user' : 'is-ai'">
+                                <template x-if="m.role === 'user'">
+                                    <p class="text-sm font-semibold" x-text="m.text"></p>
+                                </template>
+                                <template x-if="m.role !== 'user'">
+                                    <div class="nb-md-rendered text-sm" x-html="renderMdText(m.text)"></div>
+                                </template>
+                            </div>
+                        </template>
+                        <div x-show="askingDoubt" x-cloak class="lc-doubt-msg is-ai opacity-75 text-sm">
+                            Thinking in {{ $profile?->preferred_language ?? 'Hinglish' }}…
+                        </div>
+                    </div>
+
                     <form class="flex flex-wrap gap-2" @submit.prevent="askDoubt()">
-                        <input type="text" x-model="doubtInput" placeholder="Ask anything you didn’t understand in this lecture…" class="nb-input flex-1 min-w-[200px]">
+                        <input type="text" x-model="doubtInput" placeholder="Ask a doubt or follow-up question…" class="nb-input flex-1 min-w-[200px]">
                         <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-5" :disabled="askingDoubt || !topic">
                             <span x-show="!askingDoubt">Ask AI →</span>
                             <span x-show="askingDoubt" x-cloak>Thinking…</span>
                         </button>
                     </form>
-
-                    <template x-if="doubtResponse">
-                        <div class="p-4 rounded-xl bg-[#EEF0FF] text-[#2E3856] text-sm leading-relaxed border border-[#CFD8F2]"
-                             x-text="typeof doubtResponse === 'string' ? doubtResponse : (doubtResponse.answer || JSON.stringify(doubtResponse))"></div>
-                    </template>
                 </div>
             </div>
         </div>

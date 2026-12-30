@@ -39,15 +39,28 @@ document.addEventListener('alpine:init', () => {
         topic: null,
         renderedLessonHtml: '',
 
-        /* Ask Doubt (RAG) State */
+        /* Ask Doubt (RAG) State — Multi-turn Formatted Thread */
         doubtInput: '',
         askingDoubt: false,
         doubtResponse: null,
+        doubtMessages: [],
 
-        /* SM-2 Flashcards State */
+        /* SM-2 Interactive Flip Flashcards Deck State */
         loadingFlashcards: false,
         flashcards: [],
         flippedCards: {},
+        currentCardIdx: 0,
+        cardFlipped: false,
+        knownCardCount: 0,
+
+        /* Inline Practice Quiz / DPP State */
+        quizLoading: false,
+        quizSubmitting: false,
+        quizQuestion: null,
+        quizAttemptId: null,
+        quizSelected: null,
+        quizFeedback: '',
+        quizCorrect: null,
 
         /* Adaptive Study Plan State */
         examDate: '',
@@ -256,12 +269,48 @@ document.addEventListener('alpine:init', () => {
                 this.totalTopics = payload.total_topics;
             }
             this.renderedLessonHtml = renderSafeMarkdown(payload.lesson_content);
+            this.loadSavedDoubts(payload.id);
+            this.quizQuestion = null;
+            this.quizFeedback = '';
+            this.quizSelected = null;
+            this.quizCorrect = null;
+            this.currentCardIdx = 0;
+            this.cardFlipped = false;
         },
         /* END: applyTopicPayload */
 
-        /* START: askDoubt - POST /courses/{course}/topics/{topic}/doubt */
+        /* START: renderMdText - Safe formatted Markdown helper for doubt replies & quiz explanations */
+        renderMdText(text) {
+            return renderSafeMarkdown(text || '');
+        },
+
+        loadSavedDoubts(topicId) {
+            if (!topicId) {
+                this.doubtMessages = [];
+                return;
+            }
+            try {
+                const raw = localStorage.getItem(`mudgal_doubt_${this.courseId}_${topicId}`);
+                this.doubtMessages = raw ? (JSON.parse(raw) || []) : [];
+            } catch {
+                this.doubtMessages = [];
+            }
+        },
+
+        clearDoubtThread() {
+            this.doubtMessages = [];
+            if (this.topic) {
+                localStorage.removeItem(`mudgal_doubt_${this.courseId}_${this.topic.id}`);
+            }
+        },
+        /* END: renderMdText */
+
+        /* START: askDoubt - Multi-turn formatted AI Doubt Chat (POST /courses/{course}/topics/{topic}/doubt) */
         async askDoubt() {
-            if (!this.topic || !this.doubtInput.trim() || this.askingDoubt) return;
+            const q = this.doubtInput.trim();
+            if (!this.topic || !q || this.askingDoubt) return;
+            this.doubtMessages.push({ role: 'user', text: q });
+            this.doubtInput = '';
             this.askingDoubt = true;
             this.errorNotice = '';
             try {
@@ -269,25 +318,33 @@ document.addEventListener('alpine:init', () => {
                 const res = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': this.csrfToken },
-                    body: JSON.stringify({ question: this.doubtInput.trim() }),
+                    body: JSON.stringify({ question: q }),
                 });
                 const payload = await res.json();
                 if (!res.ok) throw new Error(payload.message || 'Unable to answer doubt.');
                 this.doubtResponse = payload;
+                const answerText = typeof payload === 'string'
+                    ? payload
+                    : (payload.answer || payload.explanation || payload.reply || JSON.stringify(payload));
+                this.doubtMessages.push({ role: 'ai', text: answerText });
+                localStorage.setItem(`mudgal_doubt_${this.courseId}_${this.topic.id}`, JSON.stringify(this.doubtMessages.slice(-20)));
             } catch (err) {
-                this.errorNotice = err.message;
+                this.doubtMessages.push({ role: 'ai', text: `**Error:** ${err.message || 'Could not reach AI Professor right now. Please try again.'}` });
             } finally {
                 this.askingDoubt = false;
             }
         },
         /* END: askDoubt */
 
-        /* START: generateFlashcards - POST /courses/{course}/topics/{topic}/flashcards */
+        /* START: generateFlashcards - Interactive Flip Deck (POST /courses/{course}/topics/{topic}/flashcards) */
         async generateFlashcards() {
             if (!this.topic || this.loadingFlashcards) return;
             this.loadingFlashcards = true;
             this.errorNotice = '';
             this.flippedCards = {};
+            this.currentCardIdx = 0;
+            this.cardFlipped = false;
+            this.knownCardCount = 0;
             try {
                 const url = this.routes.topicFlashcards.replace('__TOPIC__', this.topic.id);
                 const res = await fetch(url, {
@@ -304,7 +361,76 @@ document.addEventListener('alpine:init', () => {
                 this.loadingFlashcards = false;
             }
         },
+
+        nextCard() {
+            if (this.flashcards.length === 0) return;
+            this.currentCardIdx = (this.currentCardIdx + 1) % this.flashcards.length;
+            this.cardFlipped = false;
+        },
+
+        prevCard() {
+            if (this.flashcards.length === 0) return;
+            this.currentCardIdx = (this.currentCardIdx - 1 + this.flashcards.length) % this.flashcards.length;
+            this.cardFlipped = false;
+        },
+
+        rateCard(known) {
+            if (known) this.knownCardCount = Math.min(this.flashcards.length, this.knownCardCount + 1);
+            this.nextCard();
+        },
         /* END: generateFlashcards */
+
+        /* START: loadQuizQuestion / submitQuizOption - Inline Classroom DPP MCQ Check */
+        async loadQuizQuestion() {
+            if (!this.topic || this.quizLoading) return;
+            this.quizLoading = true;
+            this.quizFeedback = '';
+            this.quizSelected = null;
+            this.quizCorrect = null;
+            this.quizQuestion = null;
+            try {
+                const res = await fetch(`/courses/${this.courseId}/topics/${this.topic.id}/quiz`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': this.csrfToken },
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Unable to generate question.');
+                this.quizQuestion = data.question || data;
+                this.quizAttemptId = data.attempt_id || data.id || null;
+            } catch (err) {
+                this.quizFeedback = err.message || 'Could not generate quiz question right now.';
+            } finally {
+                this.quizLoading = false;
+            }
+        },
+
+        async submitQuizOption(optionText) {
+            if (!this.topic || !this.quizQuestion || this.quizSubmitting) return;
+            this.quizSubmitting = true;
+            this.quizSelected = optionText;
+            try {
+                const res = await fetch(`/courses/${this.courseId}/topics/${this.topic.id}/quiz/submit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': this.csrfToken },
+                    body: JSON.stringify({
+                        attempt_id: this.quizAttemptId,
+                        user_answer: optionText,
+                        question_data: this.quizQuestion,
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || 'Could not check answer.');
+                this.quizCorrect = Boolean(data.is_correct);
+                this.quizFeedback = data.is_correct
+                    ? (data.explanation || 'Correct answer! Great job.')
+                    : (data.ai_remediation || data.explanation || 'Not quite right — review the concept above and try another question.');
+            } catch (err) {
+                this.quizFeedback = err.message || 'Network error while checking answer.';
+            } finally {
+                this.quizSubmitting = false;
+            }
+        },
+        /* END: loadQuizQuestion / submitQuizOption */
 
         /* START: toggleCardFlip - Flip an SM-2 flashcard */
         toggleCardFlip(index) {

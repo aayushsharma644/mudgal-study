@@ -2537,6 +2537,132 @@
     background-color: #2A2D33 !important;
     border-color: #383D49 !important;
 }
+
+/* Interactive Flip Flashcard, DPP Quiz Options & Multi-Turn AI Doubt Thread */
+.lc-flip-card {
+    width: 100%;
+    min-height: 210px;
+    padding: 28px 24px;
+    border-radius: 16px;
+    border: 1.5px solid #CFD8F2;
+    background: linear-gradient(155deg, #FFFFFF 0%, #EEF0FF 100%);
+    color: #2E3856;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(46, 56, 86, 0.08);
+    transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.lc-flip-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--nb-brand);
+}
+
+.lc-flip-card.is-flipped {
+    background: linear-gradient(155deg, #ECFDF5 0%, #FFFFFF 100%);
+    border-color: #10B981;
+}
+
+.lc-quiz-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid #E2E7F0;
+    background-color: #FFFFFF;
+    color: #2E3856;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.lc-quiz-opt:hover:not(:disabled) {
+    border-color: var(--nb-brand);
+    background-color: var(--nb-brand-soft);
+}
+
+.lc-quiz-opt.is-selected {
+    border-color: var(--nb-brand);
+    background-color: var(--nb-brand-soft);
+}
+
+.lc-quiz-opt.is-correct {
+    border-color: #10B981;
+    background-color: #ECFDF5;
+    color: #065F46;
+}
+
+.lc-quiz-opt.is-wrong {
+    border-color: #EF4444;
+    background-color: #FEF2F2;
+    color: #991B1B;
+}
+
+.lc-quiz-opt__key {
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background-color: #EDF0F7;
+    color: #2E3856;
+    display: grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.lc-doubt-msg {
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #E2E7F0;
+    line-height: 1.55;
+}
+
+.lc-doubt-msg.is-user {
+    background-color: #EEF0FF;
+    border-color: #CFD8F2;
+    color: #2E3856;
+    margin-left: 14%;
+}
+
+.lc-doubt-msg.is-ai {
+    background-color: #FFFFFF;
+    border-color: #E6DFD1;
+    color: #2E3856;
+    margin-right: 4%;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-flip-card {
+    background: linear-gradient(155deg, #262930 0%, #2D3244 100%);
+    border-color: #414652;
+    color: #E8EAED;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-flip-card.is-flipped {
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.16) 0%, #202226 100%);
+    border-color: #34D399;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-quiz-opt,
+.nb-body[data-nb-theme="dark"] .lc-doubt-msg.is-ai {
+    background-color: #2A2D33;
+    border-color: #3D424D;
+    color: #E8EAED;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-doubt-msg.is-user {
+    background-color: rgba(123, 140, 255, 0.18);
+    border-color: rgba(123, 140, 255, 0.4);
+    color: #F1F3F6;
+}
 /* END: Laracasts + Khan Academy Style Classroom Shell */
 
 /* START: Option B Warm Editorial Classroom Mood (Soft Cream + Indigo + Warm Amber — Zero Harsh Slab Clash) */
