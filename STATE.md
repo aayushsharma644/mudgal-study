@@ -1,0 +1,5 @@
+# STATE.md — Mudgal-Study
+- **Completed:** Added **3 independent Laravel session guards** (`web` = Student, `teacher` = Teacher, `admin` = Admin) in `config/auth.php` + isolated `Auth::guard('teacher')` / `Auth::guard('admin')` middleware & `RolePortalAuthController`. All 3 portals can now stay logged in **simultaneously in 3 tabs of the same Chrome window**; logging into or out of Teacher/Admin never overwrites Student. Visiting `/teacher` or `/admin` without that portal's session always redirects cleanly to `/teacher/login` or `/admin/login`. All 4 PHP files `php -l` clean; caches cleared.
+- **Modified:** `config/auth.php`, `app/Http/Middleware/EnsureUserIsTeacher.php`, `app/Http/Middleware/EnsureUserIsAdmin.php`, `app/Http/Controllers/Auth/RolePortalAuthController.php`.
+- **Next Pending:** Set known passwords/accounts for Teacher (`faculty@mudgal-study.local`) & Admin (`admin@mudgal-study.local`) and test all 3 tabs live simultaneously.
+- **Ports:** Laravel `http://127.0.0.1:8082` | Python FastAPI `http://127.0.0.1:8001`.

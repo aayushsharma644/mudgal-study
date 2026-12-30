@@ -1,0 +1,290 @@
+/* START: role-portals.css - Distinct Standalone Login Designs for Teacher (Split-Screen) & Admin (Minimal Dark Ops) */
+
+.rp-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== TEACHER SPLIT-SCREEN PORTAL ==================== */
+.rp-teacher-body {
+    background-color: #F4F6FB;
+    color: #2E3856;
+}
+
+.rp-teacher-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+    .rp-teacher-shell {
+        grid-template-columns: minmax(420px, 1.05fr) minmax(0, 1fr);
+    }
+}
+
+.rp-teacher-aside {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 44px 48px;
+    background: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.16), transparent 46%),
+                radial-gradient(circle at 86% 82%, rgba(99, 102, 241, 0.45), transparent 52%),
+                linear-gradient(155deg, #2F3EC2 0%, #4255FF 55%, #3746D6 100%);
+    color: #F8FAFF;
+}
+
+@media (min-width: 960px) {
+    .rp-teacher-aside {
+        display: flex;
+    }
+}
+
+.rp-brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.rp-brand-row img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.rp-teacher-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.rp-teacher-heading {
+    margin: 18px 0 12px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+.rp-teacher-list {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+}
+
+.rp-teacher-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.rp-teacher-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.2);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.rp-teacher-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+}
+
+.rp-teacher-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: #FFFFFF;
+    border: 1px solid #DFE5F2;
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 0 18px 44px rgba(46, 56, 86, 0.08);
+}
+
+.rp-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #2E3856;
+}
+
+.rp-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #D5DCEF;
+    background-color: #F6F7FB;
+    color: #2E3856;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.rp-input:focus {
+    outline: none;
+    background-color: #FFFFFF;
+    border-color: #4255FF;
+    box-shadow: 0 0 0 4px rgba(66, 85, 255, 0.14);
+}
+
+.rp-btn-teacher {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 9999px;
+    background-color: #4255FF;
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.rp-btn-teacher:hover {
+    background-color: #3444D9;
+    transform: translateY(-1px);
+}
+
+.rp-error {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ==================== ADMIN MINIMAL DARK OPS PORTAL ==================== */
+.rp-admin-body {
+    background: radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.08), transparent 40%),
+                radial-gradient(circle at 82% 88%, rgba(66, 85, 255, 0.12), transparent 45%),
+                #16181D;
+    color: #E8EAED;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+}
+
+.rp-admin-card {
+    width: 100%;
+    max-width: 390px;
+    background-color: #1F2229;
+    border: 1px solid #303540;
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.rp-admin-shield {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background-color: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34D399;
+    margin: 0 auto 14px;
+}
+
+.rp-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 9999px;
+    background-color: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: #6EE7B7;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.rp-admin-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #C4CBD8;
+}
+
+.rp-admin-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid #363C49;
+    background-color: #16181D;
+    color: #F1F3F6;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.rp-admin-input:focus {
+    outline: none;
+    border-color: #34D399;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+}
+
+.rp-btn-admin {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: 9999px;
+    background-color: #10B981;
+    color: #0D1412;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.rp-btn-admin:hover {
+    background-color: #34D399;
+    transform: translateY(-1px);
+}
+
+.rp-admin-error {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #FCA5A5;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+/* END: role-portals.css */

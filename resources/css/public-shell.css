@@ -1,0 +1,763 @@
+/* START: public-shell.css - Option A Design System (Quizlet Soft Periwinkle & Royal Indigo) */
+
+:root {
+    --ed-white: #FFFFFF;
+    --ed-surface: #F6F7FB;
+    --ed-surface-alt: #EDF0F7;
+    --ed-border: #E2E7F0;
+    --ed-border-strong: #CDD5E4;
+
+    --ed-ink: #2E3856;
+    --ed-ink-soft: #586380;
+    --ed-ink-muted: #7A849E;
+
+    --ed-brand: #4255FF;
+    --ed-brand-hover: #3444D9;
+    --ed-brand-soft: #EEF0FF;
+    --ed-brand-ink: #2F3EC2;
+
+    --ed-success: #10B981;
+    --ed-success-soft: #ECFDF5;
+
+    --ed-gold: #D97706;
+    --ed-gold-soft: #FFFBEB;
+
+    --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* START: Global Normalized Typography Scale (No tiny <12px text, no oversized headings) */
+html {
+    font-size: 16px;
+}
+
+body {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+    body {
+        font-size: 16px;
+    }
+}
+/* END: Global Normalized Typography Scale */
+
+/* START: Shared Container (Full-width balanced across 320px to 1920x1080) */
+.sh-container {
+    width: 100%;
+    max-width: min(1640px, 94vw);
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+    .sh-container {
+        padding: 0 24px;
+    }
+}
+/* END: Shared Container */
+
+/* START: Option A Quizlet-Style Sticky Header */
+.sh-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: rgba(230, 236, 255, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #D5DDF2;
+}
+
+.sh-header__inner {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+@media (min-width: 640px) {
+    .sh-header__inner {
+        min-height: 74px;
+        gap: 20px;
+    }
+}
+
+.sh-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ed-ink);
+    flex-shrink: 0;
+}
+
+.sh-brand__mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #5466FF 0%, #4255FF 100%);
+    color: var(--ed-white);
+    display: grid;
+    place-items: center;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.08rem;
+    box-shadow: 0 4px 12px rgba(66, 85, 255, 0.28);
+}
+
+.sh-brand__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.sh-brand__name {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.15;
+    color: var(--ed-ink);
+    white-space: nowrap;
+}
+
+.sh-brand__sub {
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ed-ink-muted);
+    white-space: nowrap;
+}
+
+.sh-nav {
+    display: none;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: nowrap;
+}
+
+@media (min-width: 1024px) {
+    .sh-nav {
+        display: flex;
+    }
+}
+
+.sh-nav-link {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ed-ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 140ms var(--ed-ease);
+}
+
+@media (min-width: 1280px) {
+    .sh-nav {
+        gap: 34px;
+    }
+
+    .sh-nav-link {
+        font-size: 1.02rem;
+    }
+
+    .sh-brand__name {
+        font-size: 1.14rem;
+    }
+}
+
+.sh-nav-link:hover,
+.sh-nav-link.is-active {
+    color: var(--ed-brand);
+}
+
+.sh-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.sh-header__actions .ed-btn-primary,
+.sh-header__actions .ed-btn-outline {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 7px 13px;
+    font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+    .sh-header__actions .ed-btn-primary,
+    .sh-header__actions .ed-btn-outline {
+        min-height: 42px;
+        padding: 9px 18px;
+        font-size: 0.94rem;
+    }
+}
+
+@media (max-width: 639px) {
+    .sh-signin-btn {
+        display: none !important;
+    }
+}
+
+.sh-menu-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--ed-border-strong);
+    background-color: var(--ed-white);
+    color: var(--ed-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    .sh-menu-btn,
+    .sh-mobile-menu {
+        display: none !important;
+    }
+}
+
+.sh-mobile-menu {
+    background-color: var(--ed-white);
+    border-top: 1px solid var(--ed-border);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.sh-mobile-menu__inner {
+    padding-top: 12px;
+    padding-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sh-mobile-link {
+    display: block;
+    padding: 11px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ed-ink);
+    text-decoration: none;
+}
+
+.sh-mobile-link:hover {
+    background-color: var(--ed-brand-soft);
+    color: var(--ed-brand);
+}
+/* END: Crisp Modern EdTech Header */
+
+/* START: Crisp Light Neutral Footer */
+.sh-footer {
+    background-color: var(--ed-surface);
+    color: var(--ed-ink-soft);
+    padding: 52px 0 30px;
+    border-top: 1px solid var(--ed-border);
+    margin-top: auto;
+}
+
+.sh-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+}
+
+.sh-footer__brand-col {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+    .sh-footer__grid {
+        grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    }
+
+    .sh-footer__brand-col {
+        grid-column: auto;
+    }
+}
+
+.sh-footer__link {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--ed-ink-soft);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 140ms var(--ed-ease);
+}
+
+.sh-footer__link:hover {
+    color: var(--ed-brand);
+}
+/* END: Crisp Light Neutral Footer */
+
+/* START: Shared Buttons & Form Elements */
+.ed-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    background-color: var(--ed-brand);
+    color: var(--ed-white);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 150ms var(--ed-ease), transform 120ms var(--ed-ease);
+}
+
+.ed-btn-primary:hover {
+    background-color: var(--ed-brand-hover);
+}
+
+.ed-btn-green {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    background-color: var(--ed-brand);
+    color: var(--ed-white);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 150ms var(--ed-ease);
+}
+
+.ed-btn-green:hover {
+    background-color: var(--ed-brand-hover);
+}
+
+.ed-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background-color: var(--ed-white);
+    color: var(--ed-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid var(--ed-border-strong);
+    cursor: pointer;
+    transition: border-color 140ms var(--ed-ease), background-color 140ms var(--ed-ease), color 140ms var(--ed-ease);
+}
+
+.ed-btn-outline:hover {
+    border-color: var(--ed-brand);
+    color: var(--ed-brand);
+    background-color: var(--ed-brand-soft);
+}
+
+.ed-search-input {
+    min-height: 44px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--ed-border-strong);
+    background-color: var(--ed-white);
+    color: var(--ed-ink);
+    font-size: 0.92rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: border-color 140ms var(--ed-ease), box-shadow 140ms var(--ed-ease);
+}
+
+.ed-search-input:focus {
+    outline: none;
+    border-color: var(--ed-brand);
+    box-shadow: 0 0 0 3px var(--ed-brand-soft);
+}
+/* END: Shared Buttons & Form Elements */
+
+/* START: Dedicated Module Patterns (Pricing, Legal, Course Builder, Billing, Admin) */
+.doc-reader-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .doc-reader-grid {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+}
+
+.doc-toc {
+    position: sticky;
+    top: 88px;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: var(--ed-surface);
+    border: 1px solid var(--ed-border);
+}
+
+.pricing-matrix-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--ed-border);
+    border-radius: 14px;
+    background-color: var(--ed-white);
+}
+
+.pricing-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.pricing-matrix th,
+.pricing-matrix td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--ed-border);
+    text-align: left;
+}
+
+.pricing-matrix thead th {
+    background-color: var(--ed-surface);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 700;
+}
+
+.pricing-matrix th.is-pro,
+.pricing-matrix td.is-pro {
+    background-color: var(--ed-brand-soft);
+}
+
+.mode-choice-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+@media (min-width: 768px) {
+    .mode-choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.mode-choice-card {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1.5px solid var(--ed-border);
+    background-color: var(--ed-white);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms var(--ed-ease), background-color 150ms var(--ed-ease);
+}
+
+.mode-choice-card.is-selected {
+    border-color: var(--ed-brand);
+    background-color: var(--ed-brand-soft);
+}
+
+.dropzone-box {
+    border: 1.5px dashed var(--ed-border-strong);
+    border-radius: 12px;
+    padding: 20px;
+    background-color: var(--ed-surface);
+    transition: border-color 140ms var(--ed-ease), background-color 140ms var(--ed-ease);
+}
+
+.dropzone-box:hover {
+    border-color: var(--ed-brand);
+    background-color: var(--ed-brand-soft);
+}
+
+.invoice-slip {
+    background-color: var(--ed-white);
+    border: 1px solid var(--ed-border);
+    border-top: 4px solid var(--ed-brand);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.admin-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100vh - 69px);
+}
+
+@media (min-width: 1024px) {
+    .admin-shell {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+}
+
+.admin-rail {
+    background-color: var(--ed-surface);
+    border-right: 1px solid var(--ed-border);
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-rail__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ed-ink-soft);
+    text-decoration: none;
+    transition: background-color 140ms var(--ed-ease), color 140ms var(--ed-ease);
+}
+
+.admin-rail__link:hover {
+    background-color: var(--ed-surface-alt);
+    color: var(--ed-ink);
+}
+
+.admin-rail__link.is-active {
+    background-color: var(--ed-brand);
+    color: var(--ed-white);
+    font-weight: 600;
+}
+
+.admin-main {
+    min-width: 0;
+    padding: 24px 16px;
+    background-color: var(--ed-white);
+}
+
+@media (min-width: 768px) {
+    .admin-main {
+        padding: 32px;
+    }
+}
+/* END: Dedicated Module Patterns */
+/* END: public-shell.css */
+
+/* START: Public EdTech Navbar Dropdown, Search & Hero Studio Preview */
+.sh-nav-dropdown-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.sh-dropdown-panel[x-cloak],
+.sh-dropdown-panel[style*="display: none"] {
+    display: none !important;
+}
+
+.sh-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    min-width: 220px;
+    background-color: var(--ed-white);
+    border: 1px solid var(--ed-border);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 50;
+}
+
+.sh-dropdown-item {
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ed-ink-soft);
+    text-decoration: none;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sh-dropdown-item:hover {
+    background-color: var(--ed-brand-soft);
+    color: var(--ed-brand-ink);
+}
+
+.sh-search-form {
+    align-items: center;
+    background-color: var(--ed-surface);
+    border: 1px solid var(--ed-border-strong);
+    border-radius: 999px;
+    padding: 3px 4px 3px 14px;
+    min-width: 260px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.sh-search-form:focus-within {
+    background-color: var(--ed-white);
+    border-color: var(--ed-brand);
+    box-shadow: 0 0 0 3px var(--ed-brand-soft);
+}
+
+.sh-search-input {
+    border: none;
+    background: transparent;
+    font-size: 0.84rem;
+    color: var(--ed-ink);
+    width: 100%;
+    min-width: 0;
+    outline: none;
+}
+
+.sh-search-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: none;
+    background-color: var(--ed-brand);
+    color: var(--ed-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ed-studio-mock {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+}
+
+.ed-studio-mock__bar {
+    height: 40px;
+    padding: 0 14px;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.ed-studio-mock__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+    background-color: #F1F5F9;
+}
+
+@media (min-width: 640px) {
+    .ed-studio-mock__grid {
+        grid-template-columns: 0.85fr 1.15fr;
+    }
+}
+
+.ed-studio-mock__pane {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.76rem;
+    color: #334155;
+}
+
+.ed-studio-mock__item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    font-weight: 600;
+    font-size: 0.74rem;
+    margin-top: 6px;
+}
+
+.ed-studio-mock__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background-color: #4338CA;
+    flex-shrink: 0;
+}
+
+.ed-studio-mock__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.ed-studio-mock__chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: #EEF2FF;
+    color: #312E81;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+/* END: Public EdTech Navbar Dropdown, Search & Hero Studio Preview */
+
+/* START: Option A Pill Buttons & Tactile Depth */
+.ed-btn-primary {
+    border-radius: 9999px !important;
+    background: linear-gradient(180deg, #5365FF 0%, #4255FF 100%) !important;
+    border: 1px solid rgba(52, 68, 217, 0.35) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 2px rgba(46, 56, 86, 0.14), 0 6px 16px rgba(66, 85, 255, 0.24);
+    letter-spacing: -0.01em;
+    transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms ease, filter 150ms ease !important;
+}
+
+.ed-btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 22px rgba(66, 85, 255, 0.30);
+}
+
+.ed-btn-primary:active {
+    transform: translateY(0);
+}
+
+.ed-btn-outline {
+    border-radius: 9999px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #CDD5E4 !important;
+    color: #2E3856 !important;
+    box-shadow: 0 1px 2px rgba(46, 56, 86, 0.05);
+    letter-spacing: -0.01em;
+    transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 150ms ease, box-shadow 150ms ease, color 150ms ease !important;
+}
+
+.ed-btn-outline:hover {
+    transform: translateY(-1px);
+    border-color: #4255FF !important;
+    color: #4255FF !important;
+    background-color: #EEF0FF !important;
+    box-shadow: 0 4px 12px rgba(46, 56, 86, 0.08);
+}
+
+.sh-search-form {
+    height: 40px;
+    min-width: 220px;
+    max-width: 320px;
+}
+/* END: Option A Pill Buttons & Tactile Depth */

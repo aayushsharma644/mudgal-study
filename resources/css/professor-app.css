@@ -1,0 +1,623 @@
+/* START: Professor App Stylesheet - Warm alabaster academic theme, 28%/72% split workspace, responsive drawer, and tactile transitions */
+
+:root {
+    --surface-canvas: #F7F5F0;
+    --surface-panel: #EFECE6;
+    --surface-elevated: #FBF9F5;
+    --surface-hover: #E7E2D8;
+    --border-hairline: #D9D3C7;
+    --border-strong: #C6BEB0;
+
+    --ink-primary: #1E242B;
+    --ink-secondary: #48535E;
+    --ink-muted: #65717C;
+
+    --accent-teal: #1B6B5A;
+    --accent-teal-hover: #145345;
+    --accent-teal-soft: #DFECE8;
+    --accent-teal-ink: #12493D;
+
+    --priority-high: #C86D3B;
+    --priority-high-soft: #F6E5DA;
+    --priority-high-ink: #8E441F;
+
+    --priority-medium: #D99B26;
+    --priority-medium-soft: #F8EED8;
+    --priority-medium-ink: #82590B;
+
+    --priority-low: #537067;
+    --priority-low-soft: #E3EAE7;
+    --priority-low-ink: #334A43;
+
+    --danger-ink: #A33B2E;
+    --danger-soft: #F6E2DE;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --header-height: 68px;
+}
+
+/* START: Base Reset & Global Typography */
+html,
+body {
+    overflow-x: clip;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+    font-family: var(--font-mono);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 2px;
+}
+/* END: Base Reset & Global Typography */
+
+/* START: Shell & Full-Width Academic Container */
+.prof-shell {
+    min-height: 100vh;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+}
+
+.prof-container {
+    width: 100%;
+    max-width: min(1680px, 95vw);
+    margin: 0 auto;
+    padding: 1.25rem 1rem 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .prof-container {
+        padding: 1.5rem 1.5rem 3rem;
+    }
+}
+/* END: Shell & Full-Width Academic Container */
+
+/* START: Top Navigation Header */
+.prof-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: var(--header-height);
+    background-color: rgba(239, 236, 230, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .prof-topbar {
+        padding: 0.65rem 1.5rem;
+    }
+}
+
+.prof-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+}
+
+.prof-brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--accent-teal);
+    color: var(--surface-elevated);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.prof-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--surface-hover);
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+}
+
+.prof-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--accent-teal);
+    transition: width 320ms var(--ease-ui);
+}
+/* END: Top Navigation Header */
+
+/* START: Surface Cards, Buttons & Form Controls */
+.prof-card {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    transition: border-color 180ms var(--ease-ui), transform 180ms var(--ease-ui);
+}
+
+.prof-card-panel {
+    background-color: var(--surface-panel);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+}
+
+.prof-card-hover:hover {
+    border-color: var(--accent-teal);
+    transform: translateY(-2px);
+}
+
+.prof-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.55rem 1.15rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent-teal);
+    color: var(--surface-elevated);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-ui), transform 120ms var(--ease-ui);
+}
+
+.prof-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-teal-hover);
+}
+
+.prof-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.prof-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.prof-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 42px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-panel);
+    color: var(--ink-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-ui), border-color 160ms var(--ease-ui);
+}
+
+.prof-btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-hover);
+    border-color: var(--accent-teal);
+}
+
+.prof-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--danger-soft);
+    color: var(--danger-ink);
+    font-weight: 600;
+    font-size: 0.825rem;
+    border: 1px solid rgba(163, 59, 46, 0.28);
+    cursor: pointer;
+}
+
+.prof-input,
+.prof-select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-elevated);
+    color: var(--ink-primary);
+    font-size: 16px;
+    font-family: var(--font-sans);
+    transition: border-color 150ms var(--ease-ui);
+}
+
+@media (min-width: 768px) {
+    .prof-input,
+    .prof-select {
+        font-size: 0.92rem;
+    }
+}
+
+.prof-input:focus,
+.prof-select:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 3px var(--accent-teal-soft);
+}
+/* END: Surface Cards, Buttons & Form Controls */
+
+/* START: Priority & Status Badges */
+.badge-priority-high,
+.badge-priority-medium,
+.badge-priority-low {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.badge-priority-high {
+    background-color: var(--priority-high-soft);
+    color: var(--priority-high-ink);
+    border: 1px solid rgba(200, 109, 59, 0.35);
+}
+
+.badge-priority-medium {
+    background-color: var(--priority-medium-soft);
+    color: var(--priority-medium-ink);
+    border: 1px solid rgba(217, 155, 38, 0.38);
+}
+
+.badge-priority-low {
+    background-color: var(--priority-low-soft);
+    color: var(--priority-low-ink);
+    border: 1px solid rgba(83, 112, 103, 0.32);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.status-dot-pending {
+    background-color: var(--border-strong);
+}
+
+.status-dot-in_progress {
+    background-color: var(--priority-medium);
+}
+
+.status-dot-mastered {
+    background-color: var(--accent-teal);
+}
+/* END: Priority & Status Badges */
+
+/* START: Split-Pane Study Workspace (28% Topic Tree / 72% Visual Learning Canvas) */
+.workspace-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100vh - var(--header-height));
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .workspace-layout {
+        grid-template-columns: 28% 72%;
+    }
+}
+
+.workspace-sidebar {
+    background-color: var(--surface-panel);
+    border-right: 1px solid var(--border-hairline);
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+    .workspace-sidebar {
+        position: sticky;
+        top: var(--header-height);
+        height: calc(100vh - var(--header-height));
+    }
+}
+
+.workspace-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background-color: rgba(30, 36, 43, 0.42);
+}
+
+.workspace-drawer-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(88vw, 340px);
+    z-index: 50;
+    background-color: var(--surface-panel);
+    border-right: 1px solid var(--border-hairline);
+    padding: 1rem;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 240ms var(--ease-ui);
+}
+
+.workspace-drawer-panel.is-open {
+    transform: translateX(0);
+}
+
+.topic-row {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+}
+
+.topic-row:hover {
+    background-color: var(--surface-hover);
+}
+
+.topic-row.is-active {
+    background-color: var(--accent-teal-soft);
+    border-color: var(--accent-teal);
+    color: var(--accent-teal-ink);
+}
+
+.workspace-canvas {
+    min-width: 0;
+    padding: 1.25rem 1rem 3rem;
+}
+
+@media (min-width: 768px) {
+    .workspace-canvas {
+        padding: 1.5rem 2rem 3.5rem;
+    }
+}
+/* END: Split-Pane Study Workspace */
+
+/* START: Learning Canvas Tabs, Lesson Typography & Mermaid Stage */
+.canvas-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+    background-color: var(--surface-panel);
+    border: 1px solid var(--border-hairline);
+}
+
+.canvas-tab-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--ink-secondary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-ui), color 150ms var(--ease-ui);
+}
+
+.canvas-tab-btn:hover {
+    color: var(--ink-primary);
+    background-color: var(--surface-hover);
+}
+
+.canvas-tab-btn.is-active {
+    background-color: var(--accent-teal);
+    color: var(--surface-elevated);
+}
+
+.lesson-prose {
+    max-width: 78ch;
+    color: var(--ink-primary);
+    line-height: 1.72;
+}
+
+.lesson-prose h1,
+.lesson-prose h2,
+.lesson-prose h3 {
+    font-family: var(--font-display);
+    color: var(--ink-primary);
+    margin-top: 1.4rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+}
+
+.lesson-prose h2 {
+    font-size: 1.45rem;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 0.35rem;
+}
+
+.lesson-prose h3 {
+    font-size: 1.15rem;
+}
+
+.lesson-prose p {
+    margin-bottom: 0.85rem;
+}
+
+.lesson-prose ul,
+.lesson-prose ol {
+    padding-left: 1.35rem;
+    margin-bottom: 0.95rem;
+}
+
+.lesson-prose li {
+    margin-bottom: 0.35rem;
+}
+
+.lesson-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background-color: var(--surface-panel);
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-hairline);
+}
+
+.lesson-prose pre {
+    background-color: var(--ink-primary);
+    color: var(--surface-canvas);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.lesson-prose pre code {
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 0;
+}
+
+.mermaid-stage {
+    min-height: 300px;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-hairline);
+    background-color: var(--surface-canvas);
+    overflow-x: auto;
+    display: grid;
+    place-items: center;
+}
+
+.mermaid-stage svg {
+    max-width: 100%;
+    height: auto;
+}
+/* END: Learning Canvas Tabs, Lesson Typography & Mermaid Stage */
+
+/* START: Quiz Engine Options & Feedback Cards */
+.quiz-option {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: border-color 150ms var(--ease-ui), background-color 150ms var(--ease-ui);
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--accent-teal);
+    background-color: var(--accent-teal-soft);
+}
+
+.quiz-option.is-selected {
+    border-color: var(--accent-teal);
+    background-color: var(--accent-teal-soft);
+}
+
+.quiz-option.is-correct {
+    border-color: var(--accent-teal);
+    background-color: var(--accent-teal-soft);
+    color: var(--accent-teal-ink);
+}
+
+.quiz-option.is-incorrect {
+    border-color: var(--priority-high);
+    background-color: var(--priority-high-soft);
+    color: var(--priority-high-ink);
+}
+
+.quiz-key-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background-color: var(--surface-panel);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+/* END: Quiz Engine Options & Feedback Cards */
+
+/* START: Style Picker Radio Cards (Onboarding) */
+.style-option-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-canvas);
+    cursor: pointer;
+    transition: border-color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+}
+
+.style-option-card:hover {
+    border-color: var(--accent-teal);
+}
+
+.style-option-card.is-selected {
+    border-color: var(--accent-teal);
+    background-color: var(--accent-teal-soft);
+}
+/* END: Style Picker Radio Cards (Onboarding) */
+
+/* START: Reduced Motion Safeguard */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+/* END: Reduced Motion Safeguard */
+/* END: Professor App Stylesheet */

@@ -1,0 +1,662 @@
+/* START: professor-studio.css - Complete responsive design system for AI Professor Studio (warm alabaster, soft parchment, deep charcoal, forest-teal, terracotta) */
+
+:root {
+    --studio-bg: #F8FAFC;
+    --studio-surface: #F1F5F9;
+    --studio-elevated: #FFFFFF;
+    --studio-hover: #E2E8F0;
+    --studio-border: #E2E8F0;
+    --studio-border-strong: #CBD5E1;
+
+    --studio-ink: #0F172A;
+    --studio-ink-soft: #475569;
+    --studio-ink-muted: #64748B;
+
+    --studio-teal: #4338CA;
+    --studio-teal-dark: #3730A3;
+    --studio-teal-tint: #EEF2FF;
+    --studio-teal-ink: #312E81;
+
+    --studio-terracotta: #D97706;
+    --studio-terracotta-tint: #FFFBEB;
+    --studio-terracotta-ink: #B45309;
+
+    --studio-ochre: #0284C7;
+    --studio-ochre-tint: #ECF5FF;
+    --studio-ochre-ink: #0369A1;
+
+    --studio-sage: #475569;
+    --studio-sage-tint: #F1F5F9;
+    --studio-sage-ink: #334155;
+
+    --studio-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --studio-font-body: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --studio-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --studio-radius-sm: 8px;
+    --studio-radius-md: 12px;
+    --studio-radius-lg: 16px;
+    --studio-header-h: 66px;
+}
+
+/* START: Base Reset & Typography */
+html,
+body {
+    overflow-x: clip;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    font-family: var(--studio-font-body);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4,
+.studio-heading {
+    font-family: var(--studio-font-display);
+    color: var(--studio-ink);
+    letter-spacing: -0.02em;
+}
+
+.studio-mono {
+    font-family: var(--studio-font-mono);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 2px solid var(--studio-teal);
+    outline-offset: 2px;
+}
+/* END: Base Reset & Typography */
+
+/* START: Full-Width Edge-Padded Shell & Header */
+.studio-body {
+    min-height: 100vh;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+}
+
+.studio-container {
+    width: 100%;
+    max-width: min(1720px, 100%);
+    margin: 0 auto;
+    padding: 16px;
+}
+
+@media (min-width: 768px) {
+    .studio-container {
+        padding: 24px;
+    }
+}
+
+.studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: var(--studio-header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background-color: rgba(239, 236, 228, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--studio-border);
+}
+
+@media (min-width: 768px) {
+    .studio-header {
+        padding: 10px 24px;
+    }
+}
+
+.studio-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--studio-ink);
+    flex-shrink: 0;
+}
+
+.studio-brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--studio-teal);
+    color: var(--studio-elevated);
+    display: grid;
+    place-items: center;
+    font-family: var(--studio-font-display);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.studio-progress-bar {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--studio-hover);
+    border: 1px solid var(--studio-border);
+    overflow: hidden;
+}
+
+.studio-progress-bar__fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--studio-teal);
+    transition: width 320ms var(--studio-ease);
+}
+/* END: Full-Width Edge-Padded Shell & Header */
+
+/* START: Asymmetric Desktop Grid (28% Sidebar / 72% Canvas) & Mobile Slide-Over Drawer */
+.studio-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100vh - var(--studio-header-h));
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .studio-workspace {
+        grid-template-columns: 28% 72%;
+    }
+}
+
+.studio-sidebar {
+    background-color: var(--studio-surface);
+    border-right: 1px solid var(--studio-border);
+    padding: 16px;
+    overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+    .studio-sidebar {
+        position: sticky;
+        top: var(--studio-header-h);
+        height: calc(100vh - var(--studio-header-h));
+        padding: 20px;
+    }
+}
+
+.studio-canvas {
+    min-width: 0;
+    padding: 16px;
+}
+
+@media (min-width: 768px) {
+    .studio-canvas {
+        padding: 24px;
+    }
+}
+
+.studio-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background-color: rgba(28, 34, 41, 0.44);
+}
+
+.studio-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(88vw, 348px);
+    z-index: 50;
+    background-color: var(--studio-surface);
+    border-right: 1px solid var(--studio-border);
+    padding: 16px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 240ms var(--studio-ease);
+}
+
+.studio-drawer.is-open {
+    transform: translateX(0);
+}
+/* END: Asymmetric Desktop Grid & Mobile Slide-Over Drawer */
+
+/* START: Cards, Surfaces, Buttons & Form Inputs */
+.studio-card {
+    background-color: var(--studio-elevated);
+    border: 1px solid var(--studio-border);
+    border-radius: var(--studio-radius-lg);
+    padding: 20px;
+    transition: border-color 180ms var(--studio-ease), transform 180ms var(--studio-ease);
+}
+
+.studio-panel {
+    background-color: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    border-radius: var(--studio-radius-md);
+    padding: 14px;
+}
+
+.studio-card--interactive:hover {
+    border-color: var(--studio-teal);
+    transform: translateY(-2px);
+}
+
+.studio-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 18px;
+    border-radius: var(--studio-radius-sm);
+    background-color: var(--studio-teal);
+    color: var(--studio-elevated);
+    font-family: var(--studio-font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 160ms var(--studio-ease), transform 120ms var(--studio-ease);
+}
+
+.studio-btn-primary:hover:not(:disabled) {
+    background-color: var(--studio-teal-dark);
+}
+
+.studio-btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.studio-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.studio-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: var(--studio-radius-sm);
+    background-color: var(--studio-surface);
+    color: var(--studio-ink);
+    font-family: var(--studio-font-display);
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid var(--studio-border-strong);
+    cursor: pointer;
+    transition: background-color 150ms var(--studio-ease), border-color 150ms var(--studio-ease);
+}
+
+.studio-btn-secondary:hover:not(:disabled) {
+    background-color: var(--studio-hover);
+    border-color: var(--studio-teal);
+}
+
+.studio-input,
+.studio-select,
+.studio-textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: var(--studio-radius-sm);
+    border: 1px solid var(--studio-border-strong);
+    background-color: var(--studio-elevated);
+    color: var(--studio-ink);
+    font-size: 16px;
+    font-family: var(--studio-font-body);
+    transition: border-color 150ms var(--studio-ease), box-shadow 150ms var(--studio-ease);
+}
+
+@media (min-width: 768px) {
+    .studio-input,
+    .studio-select,
+    .studio-textarea {
+        font-size: 0.92rem;
+    }
+}
+
+.studio-input:focus,
+.studio-select:focus,
+.studio-textarea:focus {
+    outline: none;
+    border-color: var(--studio-teal);
+    box-shadow: 0 0 0 3px var(--studio-teal-tint);
+}
+/* END: Cards, Surfaces, Buttons & Form Inputs */
+
+/* START: Syllabus Topic Items with Hover Icon Reveal Popup */
+.studio-topic-item {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--studio-radius-sm);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--studio-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms var(--studio-ease), border-color 160ms var(--studio-ease), transform 160ms var(--studio-ease);
+}
+
+.studio-topic-item:hover {
+    background-color: var(--studio-hover);
+    transform: translateX(2px);
+}
+
+.studio-topic-item.is-active {
+    background-color: var(--studio-teal-tint);
+    border-color: var(--studio-teal);
+    color: var(--studio-teal-ink);
+}
+
+.studio-topic-reveal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transform: translateX(6px) scale(0.92);
+    transition: opacity 160ms var(--studio-ease), transform 160ms var(--studio-ease);
+    color: var(--studio-teal);
+    flex-shrink: 0;
+}
+
+.studio-topic-item:hover .studio-topic-reveal,
+.studio-topic-item:focus-visible .studio-topic-reveal,
+.studio-topic-item.is-active .studio-topic-reveal {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.studio-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.studio-status-dot--pending {
+    background-color: var(--studio-border-strong);
+}
+
+.studio-status-dot--in_progress {
+    background-color: var(--studio-ochre);
+}
+
+.studio-status-dot--mastered {
+    background-color: var(--studio-teal);
+}
+/* END: Syllabus Topic Items with Hover Icon Reveal Popup */
+
+/* START: Priority Badges */
+.studio-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.studio-badge--high {
+    background-color: var(--studio-terracotta-tint);
+    color: var(--studio-terracotta-ink);
+    border: 1px solid rgba(200, 90, 50, 0.35);
+}
+
+.studio-badge--medium {
+    background-color: var(--studio-ochre-tint);
+    color: var(--studio-ochre-ink);
+    border: 1px solid rgba(201, 142, 35, 0.38);
+}
+
+.studio-badge--low {
+    background-color: var(--studio-sage-tint);
+    color: var(--studio-sage-ink);
+    border: 1px solid rgba(77, 106, 97, 0.32);
+}
+
+.studio-badge--cached {
+    background-color: var(--studio-teal-tint);
+    color: var(--studio-teal-ink);
+    border: 1px solid rgba(23, 107, 88, 0.3);
+}
+/* END: Priority Badges */
+
+/* START: Canvas Tabs, Markdown Lesson Prose & Mermaid Stage */
+.studio-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px;
+    border-radius: var(--studio-radius-md);
+    background-color: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+}
+
+.studio-tab {
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: var(--studio-radius-sm);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--studio-ink-soft);
+    font-family: var(--studio-font-display);
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background-color 150ms var(--studio-ease), color 150ms var(--studio-ease);
+}
+
+.studio-tab:hover {
+    background-color: var(--studio-hover);
+    color: var(--studio-ink);
+}
+
+.studio-tab.is-active {
+    background-color: var(--studio-teal);
+    color: var(--studio-elevated);
+}
+
+.studio-prose {
+    max-width: 78ch;
+    color: var(--studio-ink);
+    line-height: 1.75;
+}
+
+.studio-prose h1,
+.studio-prose h2,
+.studio-prose h3 {
+    font-family: var(--studio-font-display);
+    margin-top: 1.35rem;
+    margin-bottom: 0.55rem;
+    line-height: 1.3;
+}
+
+.studio-prose h2 {
+    font-size: 1.38rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--studio-border);
+}
+
+.studio-prose h3 {
+    font-size: 1.12rem;
+}
+
+.studio-prose p {
+    margin-bottom: 0.85rem;
+}
+
+.studio-prose ul,
+.studio-prose ol {
+    padding-left: 1.35rem;
+    margin-bottom: 0.9rem;
+}
+
+.studio-prose li {
+    margin-bottom: 0.35rem;
+}
+
+.studio-prose code {
+    font-family: var(--studio-font-mono);
+    font-size: 0.87em;
+    background-color: var(--studio-surface);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--studio-border);
+}
+
+.studio-prose pre {
+    background-color: var(--studio-ink);
+    color: var(--studio-bg);
+    padding: 14px;
+    border-radius: var(--studio-radius-md);
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.studio-prose pre code {
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 0;
+}
+
+.studio-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.studio-prose th,
+.studio-prose td {
+    padding: 8px 10px;
+    border: 1px solid var(--studio-border);
+    text-align: left;
+}
+
+.studio-prose th {
+    background-color: var(--studio-surface);
+    font-weight: 700;
+}
+
+.studio-mermaid-frame {
+    min-height: 320px;
+    padding: 20px;
+    border-radius: var(--studio-radius-md);
+    border: 1px solid var(--studio-border);
+    background-color: var(--studio-bg);
+    overflow: auto;
+    display: grid;
+    place-items: center;
+}
+
+.studio-mermaid-inner {
+    transform-origin: center top;
+    transition: transform 220ms var(--studio-ease);
+}
+
+.studio-mermaid-inner.is-zoomed {
+    transform: scale(1.45);
+}
+
+.studio-mermaid-frame svg {
+    max-width: 100%;
+    height: auto;
+}
+/* END: Canvas Tabs, Markdown Lesson Prose & Mermaid Stage */
+
+/* START: Onboarding Style Selection Cards */
+.studio-style-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: var(--studio-radius-md);
+    border: 1px solid var(--studio-border-strong);
+    background-color: var(--studio-bg);
+    cursor: pointer;
+    transition: border-color 160ms var(--studio-ease), background-color 160ms var(--studio-ease);
+}
+
+.studio-style-card:hover {
+    border-color: var(--studio-teal);
+}
+
+.studio-style-card.is-selected {
+    border-color: var(--studio-teal);
+    background-color: var(--studio-teal-tint);
+}
+/* END: Onboarding Style Selection Cards */
+
+/* START: Quiz Option Buttons */
+.studio-quiz-option {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--studio-radius-md);
+    border: 1px solid var(--studio-border-strong);
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    cursor: pointer;
+    transition: border-color 150ms var(--studio-ease), background-color 150ms var(--studio-ease);
+}
+
+.studio-quiz-option:hover:not(:disabled),
+.studio-quiz-option.is-selected {
+    border-color: var(--studio-teal);
+    background-color: var(--studio-teal-tint);
+}
+
+.studio-quiz-option.is-correct {
+    border-color: var(--studio-teal);
+    background-color: var(--studio-teal-tint);
+    color: var(--studio-teal-ink);
+}
+
+.studio-quiz-option.is-incorrect {
+    border-color: var(--studio-terracotta);
+    background-color: var(--studio-terracotta-tint);
+    color: var(--studio-terracotta-ink);
+}
+
+.studio-quiz-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 1px solid var(--studio-border-strong);
+    background-color: var(--studio-surface);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+}
+/* END: Quiz Option Buttons */
+
+/* START: Reduced Motion Safeguard */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+/* END: Reduced Motion Safeguard */
+/* END: professor-studio.css */

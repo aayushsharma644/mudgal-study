@@ -1,0 +1,20 @@
+# START: .dockerignore - Keep Render Docker builds small, fast, and secret-free
+.git
+.github
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+public/build
+public/hot
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+python-ai/__pycache__
+python-ai/.venv
+python-ai/venv
+*.log
+*.zip
+# END: .dockerignore
