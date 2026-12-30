@@ -2146,6 +2146,304 @@
 }
 /* END: Traditional Course Details Page & Classroom Video Player */
 
+/* START: Laracasts + Khan Academy Style Classroom Shell (Collapsible Left Drawer, Full Theater, Action Bar, 2-Col Reading) */
+.lc-shell {
+    position: relative;
+    display: flex;
+    min-height: calc(100vh - var(--nb-topbar-h));
+    background-color: var(--nb-bg);
+}
+
+.lc-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+.lc-sidebar {
+    position: fixed;
+    top: var(--nb-topbar-h);
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    width: 300px;
+    max-width: 86vw;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--nb-surface);
+    border-right: 1px solid var(--nb-border);
+    transition: transform 200ms var(--nb-ease), width 200ms var(--nb-ease);
+    transform: translateX(-100%);
+}
+
+.lc-sidebar.is-open {
+    transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+    .lc-sidebar {
+        position: sticky;
+        top: var(--nb-topbar-h);
+        height: calc(100vh - var(--nb-topbar-h));
+        flex-shrink: 0;
+        transform: none;
+    }
+
+    .lc-sidebar.is-closed {
+        width: 0;
+        min-width: 0;
+        border-right: none;
+        overflow: hidden;
+    }
+}
+
+.lc-sidebar__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--nb-border);
+    flex-shrink: 0;
+}
+
+.lc-sidebar__scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.lc-sidebar__scroll:hover {
+    scrollbar-color: #CBD5E1 transparent;
+}
+
+.lc-sidebar__scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.lc-sidebar__scroll::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 9999px;
+}
+
+.lc-sidebar__scroll:hover::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+}
+
+.lc-sidebar__foot {
+    padding: 12px 14px;
+    border-top: 1px solid var(--nb-border);
+    background-color: var(--nb-surface);
+    flex-shrink: 0;
+}
+
+.lc-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--nb-border);
+    background-color: var(--nb-surface);
+    color: var(--nb-ink-soft);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.lc-icon-btn:hover {
+    background-color: var(--nb-surface-subtle);
+    color: var(--nb-ink);
+}
+
+.lc-module {
+    border-bottom: 1px solid var(--nb-border);
+}
+
+.lc-module__head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    border: none;
+    background-color: var(--nb-surface-subtle);
+    color: var(--nb-ink);
+    cursor: pointer;
+}
+
+.lc-lesson {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: none;
+    border-left: 3px solid transparent;
+    border-top: 1px solid var(--nb-border);
+    background: transparent;
+    color: var(--nb-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.lc-lesson:hover {
+    background-color: var(--nb-surface-subtle);
+}
+
+.lc-lesson.is-active {
+    background-color: var(--nb-brand-soft);
+    border-left-color: var(--nb-brand);
+}
+
+.lc-lesson__icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    background-color: var(--nb-surface-subtle);
+    color: var(--nb-ink-soft);
+}
+
+.lc-lesson__icon.is-active {
+    background-color: var(--nb-brand);
+    color: #FFFFFF;
+}
+
+.lc-lesson__icon.is-done {
+    background-color: var(--nb-success);
+    color: #FFFFFF;
+}
+
+.lc-lesson__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.lc-lesson__title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.lc-lesson__meta {
+    font-size: 0.68rem;
+    color: var(--nb-ink-muted);
+    margin-top: 2px;
+}
+
+.lc-main {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lc-reopen-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(17, 19, 24, 0.85);
+    color: #F8FAFC;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+}
+
+.lc-reopen-btn:hover {
+    background-color: var(--nb-brand);
+    border-color: var(--nb-brand);
+}
+
+.lc-theater {
+    width: 100%;
+    background-color: #0E1015;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+}
+
+.lc-theater__frame {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    max-width: min(1040px, calc(60vh * 16 / 9));
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #0E1015;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.lc-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px clamp(14px, 2.5vw, 28px);
+    background-color: var(--nb-surface);
+    border-bottom: 1px solid var(--nb-border);
+}
+
+.lc-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px clamp(14px, 2.5vw, 28px) 36px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    align-items: start;
+}
+
+@media (min-width: 1120px) {
+    .lc-content-grid {
+        grid-template-columns: 280px minmax(0, 1fr);
+    }
+}
+
+.lc-meta-table {
+    border-top: 1px solid var(--nb-border);
+}
+
+.lc-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--nb-border);
+    font-size: 0.78rem;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-sidebar__scroll:hover {
+    scrollbar-color: #414652 transparent;
+}
+
+.nb-body[data-nb-theme="dark"] .lc-sidebar__scroll:hover::-webkit-scrollbar-thumb {
+    background-color: #414652;
+}
+/* END: Laracasts + Khan Academy Style Classroom Shell */
+
 /* START: Collapsible ChatGPT/Notion-Style Left Sidebar Shell */
 .nb-shell {
     display: flex;
