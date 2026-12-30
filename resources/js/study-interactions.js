@@ -117,9 +117,11 @@ document.addEventListener('alpine:init', () => {
                 this.loadingTopic = false;
             }
 
-            if (this.activeTab === 'diagram' && this.topic) {
+            if (this.topic && this.topic.mermaid_diagram && (this.activeTab === 'diagram' || this.lessonStep === 'notes')) {
                 await this.$nextTick();
-                await renderMermaidDiagram(this.$refs.mermaidCanvas, this.topic.mermaid_diagram);
+                if (this.$refs.mermaidCanvas) {
+                    await renderMermaidDiagram(this.$refs.mermaidCanvas, this.topic.mermaid_diagram);
+                }
             }
         },
         /* END: selectTopic */
