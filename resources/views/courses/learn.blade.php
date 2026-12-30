@@ -30,33 +30,35 @@
 
     {{-- MAIN CLASSROOM STAGE: Balanced 16:9 Theater Video + Action Bar + Clean Tabs --}}
     <section class="cr-stage">
-        {{-- BALANCED 16:9 VIDEO STAGE (capped so title + tabs sit cleanly above the fold) --}}
+        {{-- TRUE 16:9 UNCROPPED VIDEO THEATER STAGE --}}
         <div class="cr-video-shell">
-            <template x-if="topic && topic.youtube_embed_url">
-                <iframe :src="topic.youtube_embed_url"
-                        class="w-full h-full border-0"
-                        title="Course video lecture"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-            </template>
+            <div class="cr-video-frame">
+                <template x-if="topic && topic.youtube_embed_url">
+                    <iframe :src="topic.youtube_embed_url"
+                            class="w-full h-full border-0"
+                            title="Course video lecture"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                </template>
 
-            <template x-if="!topic || !topic.youtube_embed_url">
-                <div class="cr-video-empty">
-                    <p class="text-xs font-bold uppercase tracking-wider opacity-70">No video attached to this lesson yet</p>
-                    <h2 class="text-lg font-extrabold max-w-md" x-text="topic ? topic.topic_title : '{{ $course->title }}'"></h2>
-                    <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                        <template x-if="topic">
-                            <a :href="'https://www.youtube.com/results?search_query=' + encodeURIComponent(topic.topic_title + ' ' + @js($course->title) + ' lecture')"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="nb-btn nb-btn--primary nb-btn--sm rounded-full">
-                                Search Lecture on YouTube ↗
-                            </a>
-                        </template>
-                        <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="lessonStep = 'notes'">Read Lesson Notes</button>
+                <template x-if="!topic || !topic.youtube_embed_url">
+                    <div class="cr-video-empty">
+                        <p class="text-xs font-bold uppercase tracking-wider opacity-70">No video attached to this lesson yet</p>
+                        <h2 class="text-lg font-extrabold max-w-md" x-text="topic ? topic.topic_title : '{{ $course->title }}'"></h2>
+                        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                            <template x-if="topic">
+                                <a :href="'https://www.youtube.com/results?search_query=' + encodeURIComponent(topic.topic_title + ' ' + @js($course->title) + ' lecture')"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="nb-btn nb-btn--primary nb-btn--sm rounded-full">
+                                    Search Lecture on YouTube ↗
+                                </a>
+                            </template>
+                            <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="lessonStep = 'notes'">Read Lesson Notes</button>
+                        </div>
                     </div>
-                </div>
-            </template>
+                </template>
+            </div>
         </div>
 
         {{-- LESSON HEADER + PREV / COMPLETE CONTROLS --}}
@@ -73,19 +75,19 @@
             </div>
         </div>
 
-        {{-- CLEAN TABS: Notes & Map | PDF & Books | Flashcards | Ask Doubt --}}
-        <div class="nb-step-strip" role="tablist" aria-label="Classroom lesson tabs">
-            <button type="button" class="nb-step-btn" :class="lessonStep === 'notes' ? 'is-active' : ''" @click="lessonStep = 'notes'">Notes &amp; Map</button>
-            <button type="button" class="nb-step-btn" :class="lessonStep === 'resources' ? 'is-active' : ''" @click="lessonStep = 'resources'">PDF &amp; Books</button>
-            <button type="button" class="nb-step-btn" :class="lessonStep === 'flashcards' ? 'is-active' : ''" @click="lessonStep = 'flashcards'">Flashcards</button>
-            <button type="button" class="nb-step-btn" :class="lessonStep === 'doubt' ? 'is-active' : ''" @click="lessonStep = 'doubt'">Ask AI Doubt</button>
+        {{-- COMPACT UDEMY/COURSERA UNDERLINE TABS --}}
+        <div class="cr-tabs" role="tablist" aria-label="Classroom lesson tabs">
+            <button type="button" class="cr-tab" :class="lessonStep === 'notes' ? 'is-active' : ''" @click="lessonStep = 'notes'">Notes &amp; Map</button>
+            <button type="button" class="cr-tab" :class="lessonStep === 'resources' ? 'is-active' : ''" @click="lessonStep = 'resources'">PDF &amp; Books</button>
+            <button type="button" class="cr-tab" :class="lessonStep === 'flashcards' ? 'is-active' : ''" @click="lessonStep = 'flashcards'">Flashcards</button>
+            <button type="button" class="cr-tab" :class="lessonStep === 'doubt' ? 'is-active' : ''" @click="lessonStep = 'doubt'">Ask AI Doubt</button>
         </div>
 
         <div x-show="loadingTopic" x-cloak class="nb-empty py-8">Loading lesson notes…</div>
         <div x-show="!loadingTopic && errorNotice" x-cloak class="nb-alert nb-alert--error" x-text="errorNotice"></div>
 
         {{-- Tab 1: Notes & Visual Concept Map --}}
-        <div x-show="!loadingTopic && lessonStep === 'notes'" class="nb-overview-card space-y-4">
+        <div x-show="!loadingTopic && lessonStep === 'notes'" class="nb-overview-card space-y-3 p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold uppercase tracking-wide opacity-65">Lesson Summary &amp; Diagram</span>
                 <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="regenerateLesson()" :disabled="regenerating || !topic">
@@ -93,7 +95,7 @@
                     <span x-show="regenerating" x-cloak>Refreshing…</span>
                 </button>
             </div>
-            <div x-show="topic && topic.mermaid_diagram" x-cloak class="nb-mermaid-box">
+            <div x-show="topic && topic.mermaid_diagram" x-cloak class="nb-mermaid-box my-0 p-3">
                 <div x-ref="mermaidCanvas"></div>
             </div>
             <article class="nb-markdown nb-md-rendered" x-html="renderedLessonHtml"></article>
@@ -184,7 +186,6 @@
                 <div class="cr-flat-module" x-data="{ open: true }">
                     <button type="button" class="cr-flat-module__head" @click="open = !open">
                         <div class="min-w-0 text-left">
-                            <p class="text-[10px] font-bold uppercase tracking-wide text-[#4255FF]">Module {{ $loop->iteration }}</p>
                             <p class="text-xs font-extrabold leading-snug">{{ $unitName }}</p>
                         </div>
                         <span class="nb-badge nb-badge--muted shrink-0">{{ $unitTopics->count() }}</span>
