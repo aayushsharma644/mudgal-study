@@ -97,7 +97,7 @@
                     <span class="nb-nav-icon" aria-hidden="true">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
                     </span>
-                    <span class="nb-sidebar-label">Explore Courses</span>
+                    <span class="nb-sidebar-label">Courses</span>
                 </a>
 
                 <a href="{{ route('mentor.index') }}"

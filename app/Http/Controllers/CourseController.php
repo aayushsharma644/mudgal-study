@@ -230,34 +230,67 @@ class CourseController extends Controller
     }
     /* END: store */
 
-    /* START: explore - Public catalog of Official Courses (strictly separate from private student notebooks) */
+    /* START: explore - 3-Pillar Official Courses Catalog (University Exams | Government Exams | Professional Courses) */
     public function explore(Request $request): View
     {
         $user = $request->user();
         $search = trim((string) $request->query('q', ''));
         $goalFilter = trim((string) $request->query('goal_type', ''));
-        $track = trim((string) $request->query('track', ''));
+        $sub = trim((string) $request->query('sub', ''));
         $sort = $request->query('sort', 'newest') === 'lessons' ? 'lessons' : 'newest';
+
+        if (! array_key_exists($goalFilter, Course::GOAL_TYPES)) {
+            $goalFilter = '';
+        }
+
+        $pillarCounts = Course::public()
+            ->official()
+            ->selectRaw('goal_type, COUNT(*) as total')
+            ->groupBy('goal_type')
+            ->pluck('total', 'goal_type');
 
         $query = Course::public()
             ->official()
             ->with('user:id,name')
             ->withCount(['topics', 'enrollments']);
 
-        if ($search !== '') {
-            $query->where('title', 'like', '%' . $search . '%');
-        }
-
-        if ($track === 'mtech-sem1') {
-            $query->where('title', 'like', '%CSME%');
-        } elseif ($track === 'btech') {
-            $query->where('title', 'like', '%B.Tech%');
-        } elseif ($track === 'gate') {
-            $query->where('title', 'like', '%GATE%');
-        }
-
-        if ($goalFilter !== '' && array_key_exists($goalFilter, Course::GOAL_TYPES)) {
+        if ($goalFilter !== '') {
             $query->where('goal_type', $goalFilter);
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%');
+            });
+        }
+
+        $subKeywords = [
+            'mtech' => ['CSME', 'M.Tech', 'M.E.'],
+            'btech' => ['B.Tech', 'B.E.'],
+            'bsc' => ['B.Sc', 'BSC'],
+            'msc' => ['M.Sc', 'MSC'],
+            'cs' => ['Operating Systems', 'Algorithms', 'Networks', 'Machine Learning', 'DBMS', 'CS'],
+            'gate' => ['GATE', 'ESE'],
+            'upsc' => ['UPSC', 'PSC'],
+            'ssc' => ['SSC'],
+            'rrb' => ['RRB', 'Railway'],
+            'banking' => ['IBPS', 'SBI', 'Bank'],
+            'web' => ['Web', 'Laravel', 'Full-Stack', 'React'],
+            'ml' => ['Machine Learning', 'AI', 'Deep Learning'],
+            'dsa' => ['DSA', 'Algorithm'],
+            'data' => ['Data Science', 'Analytics', 'SQL'],
+            'cloud' => ['Cloud', 'DevOps', 'Docker'],
+        ];
+
+        if ($sub !== '' && isset($subKeywords[$sub])) {
+            $terms = $subKeywords[$sub];
+            $query->where(function ($q) use ($terms) {
+                foreach ($terms as $term) {
+                    $q->orWhere('title', 'like', '%' . $term . '%')
+                        ->orWhere('description', 'like', '%' . $term . '%');
+                }
+            });
         }
 
         if ($sort === 'lessons') {
@@ -275,9 +308,10 @@ class CourseController extends Controller
             'publicCourses' => $publicCourses,
             'userCourses' => $userCourses,
             'goalTypes' => Course::GOAL_TYPES,
+            'pillarCounts' => $pillarCounts,
             'search' => $search,
             'goalFilter' => $goalFilter,
-            'track' => $track,
+            'sub' => $sub,
             'sort' => $sort,
         ]);
     }

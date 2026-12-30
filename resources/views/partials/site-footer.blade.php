@@ -14,7 +14,7 @@
 
             <div>
                 <p class="text-xs font-bold uppercase tracking-wider text-[#4255FF] mb-3">Platform</p>
-                <a href="{{ route('courses.explore') }}" class="sh-footer__link">Explore Notebooks</a>
+                <a href="{{ route('courses.explore') }}" class="sh-footer__link">Courses</a>
                 <a href="{{ route('home') }}#live-sandbox" class="sh-footer__link">Live Lesson Demo</a>
                 <a href="{{ route('home') }}#notebook-studio" class="sh-footer__link">Notebook Studio</a>
                 <a href="{{ route('pricing') }}" class="sh-footer__link">Pricing</a>

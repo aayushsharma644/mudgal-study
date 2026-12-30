@@ -50,7 +50,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('courses.explore') }}" class="sh-nav-link {{ request()->routeIs('courses.explore') ? 'is-active' : '' }}">Explore</a>
+            <a href="{{ route('courses.explore') }}" class="sh-nav-link {{ request()->routeIs('courses.explore') ? 'is-active' : '' }}">Courses</a>
             <a href="{{ route('pricing') }}" class="sh-nav-link {{ request()->routeIs('pricing') ? 'is-active' : '' }}">Pricing</a>
         </nav>
 
