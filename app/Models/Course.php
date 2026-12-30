@@ -167,6 +167,65 @@ class Course extends Model
     }
     /* END: masteryPercentage */
 
+    /* START: recommendedBooks - Returns authoritative textbook references mapped to this course subject (zero migration) */
+    public function getRecommendedBooksAttribute(): array
+    {
+        $title = strtolower((string) $this->title);
+
+        if (str_contains($title, 'csme 101a') || str_contains($title, 'advanced operating')) {
+            return [
+                ['title' => 'Operating System Concepts', 'author' => 'Silberschatz, Galvin & Gagne', 'chapters' => 'Ch. 1–2 (OS Structure), Ch. 5–6 (Multi-Processor & Sync)'],
+                ['title' => 'Modern Operating Systems', 'author' => 'Andrew S. Tanenbaum & Herbert Bos', 'chapters' => 'Ch. 1 (Microkernel vs Monolithic), Ch. 8 (Distributed Systems)'],
+                ['title' => 'Distributed Systems: Principles & Paradigms', 'author' => 'Tanenbaum & Van Steen', 'chapters' => 'Ch. 4 (RPC/RMI), Ch. 6 (Logical & Vector Clocks), DSM'],
+                ['title' => 'Hadoop: The Definitive Guide', 'author' => 'Tom White', 'chapters' => 'Ch. 2–3 (MapReduce & HDFS Architecture)'],
+            ];
+        }
+
+        if (str_contains($title, 'csme 102a') || str_contains($title, 'algorithm')) {
+            return [
+                ['title' => 'Introduction to Algorithms (CLRS)', 'author' => 'Cormen, Leiserson, Rivest & Stein', 'chapters' => 'Ch. 26 (Network Flow), Ch. 31 (Number Theory), Ch. 34 (NP-Completeness)'],
+                ['title' => 'Introduction to the Theory of Computation', 'author' => 'Michael Sipser', 'chapters' => 'Ch. 3 (Turing Machines), Ch. 7 (Complexity & Cook-Levin Theorem)'],
+                ['title' => 'Randomized Algorithms', 'author' => 'Motwani & Raghavan', 'chapters' => 'Ch. 1 (Las Vegas vs Monte Carlo), Ch. 10 (Min-Cut)'],
+            ];
+        }
+
+        if (str_contains($title, 'csme 103a') || str_contains($title, 'computer network')) {
+            return [
+                ['title' => 'Computer Networking: A Top-Down Approach', 'author' => 'Kurose & Ross', 'chapters' => 'Ch. 3 (TCP Congestion Control), Ch. 4–5 (Multicast & QoS)'],
+                ['title' => 'Data Communications and Networking', 'author' => 'Behrouz A. Forouzan', 'chapters' => 'Ch. 11 (HDLC & Flow Control), Ch. 24 (QoS, IntServ/DiffServ)'],
+                ['title' => 'Computer Networks', 'author' => 'Andrew S. Tanenbaum', 'chapters' => 'Ch. 5 (Routing, Mobile IP), Ch. 7 (SNMP / Network Management)'],
+            ];
+        }
+
+        if (str_contains($title, 'csme 104a') || str_contains($title, 'machine learning')) {
+            return [
+                ['title' => 'Machine Learning', 'author' => 'Tom M. Mitchell', 'chapters' => 'Ch. 1–2 (Inductive Bias), Ch. 3 (Decision Trees), Ch. 6 (Bayes)'],
+                ['title' => 'Pattern Recognition and Machine Learning', 'author' => 'Christopher M. Bishop', 'chapters' => 'Ch. 7 (SVMs & Kernels), Ch. 9 (EM & GMM), Ch. 13 (HMM)'],
+                ['title' => 'Hands-On Machine Learning', 'author' => 'Aurélien Géron', 'chapters' => 'Ch. 4 (Gradient Descent), Ch. 7 (Ensembles), Ch. 10 (Neural Nets)'],
+            ];
+        }
+
+        if (str_contains($title, 'dbms')) {
+            return [
+                ['title' => 'Database System Concepts', 'author' => 'Korth, Silberschatz & Sudarshan', 'chapters' => 'Ch. 2–3 (SQL), Ch. 7 (Normalization), Ch. 14–15 (Transactions)'],
+                ['title' => 'Fundamentals of Database Systems', 'author' => 'Elmasri & Navathe', 'chapters' => 'Ch. 3–4 (ER Modeling), Ch. 17 (B+ Trees & Indexing)'],
+            ];
+        }
+
+        if (str_contains($title, 'operating system') || str_contains($title, 'gate')) {
+            return [
+                ['title' => 'Operating System Concepts', 'author' => 'Silberschatz, Galvin & Gagne', 'chapters' => 'Ch. 5 (CPU Scheduling), Ch. 6–8 (Sync & Deadlocks), Ch. 9–10 (Paging)'],
+                ['title' => 'Operating Systems: Internals & Design Principles', 'author' => 'William Stallings', 'chapters' => 'Memory Management & Disk Scheduling Numericals'],
+            ];
+        }
+
+        return [
+            ['title' => 'Official Syllabus & Previous Year Papers', 'author' => 'University / Exam Board', 'chapters' => 'Upload PDFs inside your AI Notebook Studio for grounded Q&A'],
+            ['title' => 'AI-Generated Books & Videos Guide', 'author' => 'Mudgal-Study Studio', 'chapters' => 'Open Studio → Books & Videos for chapter-wise textbook mapping'],
+        ];
+    }
+    /* END: recommendedBooks */
+
     /* START: goalTypeLabel - Human-readable label for the course goal type */
     public function getGoalTypeLabelAttribute(): string
     {

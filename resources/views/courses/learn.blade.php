@@ -122,10 +122,23 @@
                     <a :href="topic.notes_pdf_url" target="_blank" rel="noopener noreferrer" class="nb-btn nb-btn--primary nb-btn--sm rounded-full">Open PDF ↗</a>
                 </div>
             </template>
-            <div class="nb-overview-card space-y-2">
-                <p class="text-sm font-bold">Need More Depth or Book Chapters?</p>
-                <p class="text-xs opacity-75">Open the companion AI Notebook Studio for full syllabus-mapped textbook chapters, Audio Overviews, Mind Maps, and Exam FAQs.</p>
-                <a href="{{ route('study.show', $course) }}" class="nb-btn nb-btn--sm rounded-full inline-flex">Open AI Notebook Studio →</a>
+            <div class="nb-overview-card space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-sm font-extrabold">Recommended Textbooks &amp; Chapters</p>
+                    <span class="nb-badge">{{ count($course->recommended_books) }} books</span>
+                </div>
+                <div class="grid gap-2.5 sm:grid-cols-2">
+                    @foreach ($course->recommended_books as $book)
+                        <div class="p-3 rounded-xl border border-[#E2E7F0] space-y-0.5">
+                            <p class="text-xs font-extrabold">{{ $book['title'] }}</p>
+                            <p class="text-[11px] font-semibold text-[#4255FF]">{{ $book['author'] }}</p>
+                            <p class="text-[11px] opacity-75">{{ $book['chapters'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="pt-1">
+                    <a href="{{ route('study.show', $course) }}" class="nb-btn nb-btn--sm rounded-full inline-flex">Open Full Books &amp; Videos in AI Studio →</a>
+                </div>
             </div>
         </div>
 

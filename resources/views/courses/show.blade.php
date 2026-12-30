@@ -195,6 +195,29 @@
                     <div class="nb-empty">No lessons added to this course yet.</div>
                 @endforelse
             </section>
+
+            {{-- Recommended Textbooks & Study Resources --}}
+            @if (! empty($course->recommended_books))
+                <section class="nb-overview-card space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-extrabold">Recommended Textbooks &amp; References</h2>
+                            <p class="text-xs opacity-70">Standard books &amp; exact chapters aligned with this course syllabus.</p>
+                        </div>
+                        <span class="nb-badge">{{ count($course->recommended_books) }} books</span>
+                    </div>
+
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        @foreach ($course->recommended_books as $book)
+                            <div class="p-3.5 rounded-xl border border-[#E2E7F0] space-y-1">
+                                <p class="text-sm font-extrabold leading-snug">{{ $book['title'] }}</p>
+                                <p class="text-xs font-semibold text-[#4255FF]">{{ $book['author'] }}</p>
+                                <p class="text-xs opacity-75 leading-relaxed">{{ $book['chapters'] }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </div>
 
         {{-- RIGHT COLUMN: Sticky Enrollment / Continue Card --}}
