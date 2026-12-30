@@ -10,8 +10,8 @@ COPY public ./public
 COPY vite.config.js postcss.config.js tailwind.config.js* ./
 RUN npm run build && rm -f public/hot
 
-# Stage 2: Runtime (PHP 8.3 + Composer + Python 3 Gemini SDK)
-FROM php:8.3-cli
+# Stage 2: Runtime (PHP 8.4 + Composer + Python 3 Gemini SDK)
+FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
