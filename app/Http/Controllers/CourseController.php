@@ -230,30 +230,40 @@ class CourseController extends Controller
     }
     /* END: store */
 
-    /* START: explore - GitHub-style community directory of public student notebooks */
+    /* START: explore - Public catalog of Official Courses (strictly separate from private student notebooks) */
     public function explore(Request $request): View
     {
         $user = $request->user();
         $search = trim((string) $request->query('q', ''));
         $goalFilter = trim((string) $request->query('goal_type', ''));
-        $sort = $request->query('sort', 'forks') === 'newest' ? 'newest' : 'forks';
+        $track = trim((string) $request->query('track', ''));
+        $sort = $request->query('sort', 'newest') === 'lessons' ? 'lessons' : 'newest';
 
         $query = Course::public()
+            ->official()
             ->with('user:id,name')
-            ->withCount(['topics', 'sources']);
+            ->withCount(['topics', 'enrollments']);
 
         if ($search !== '') {
             $query->where('title', 'like', '%' . $search . '%');
+        }
+
+        if ($track === 'mtech-sem1') {
+            $query->where('title', 'like', '%CSME%');
+        } elseif ($track === 'btech') {
+            $query->where('title', 'like', '%B.Tech%');
+        } elseif ($track === 'gate') {
+            $query->where('title', 'like', '%GATE%');
         }
 
         if ($goalFilter !== '' && array_key_exists($goalFilter, Course::GOAL_TYPES)) {
             $query->where('goal_type', $goalFilter);
         }
 
-        if ($sort === 'newest') {
-            $query->latest();
+        if ($sort === 'lessons') {
+            $query->orderByDesc('topics_count')->latest();
         } else {
-            $query->orderByDesc('forks_count')->latest();
+            $query->orderBy('title');
         }
 
         $publicCourses = $query->paginate(12)->withQueryString();
@@ -267,6 +277,7 @@ class CourseController extends Controller
             'goalTypes' => Course::GOAL_TYPES,
             'search' => $search,
             'goalFilter' => $goalFilter,
+            'track' => $track,
             'sort' => $sort,
         ]);
     }

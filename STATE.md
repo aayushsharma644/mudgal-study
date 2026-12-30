@@ -1,5 +1,5 @@
 # STATE.md — Mudgal-Study
-- **Completed:** De-congested `/dashboard` & grouped sidebar (`Study` / `Account` / `Recent Notebooks`), merged `Continue Studying` + `AI Mentor` card, removed duplicate buttons; verified dedicated **Course Details (`/courses/{course}`)** & **16:9 Classroom Video Player (`/courses/{course}/learn`)**; seeded **4 real M.E. Sem 1 courses (`CSME 101A–104A`)** via `MESem1CoursesSeeder` (`235 ms DONE`) w/ pre-cached Hinglish/English notes, solved 2026 PYQs, Mermaid diagrams & textbook refs; `npm run build` exit 0 & all `php -l` clean.
-- **Modified:** `database/seeders/MESem1CoursesSeeder.php`, `STATE.md` (plus latest synced UI/controller updates).
-- **Next Pending:** Deploy/redeploy on Render.com & run `php artisan db:seed --class=MESem1CoursesSeeder --force` on production DB.
+- **Completed:** Clean product split — **My Notebooks = 100% Private** (removed `Saved / Forked`, `Public/Private` toggle, `Fork`, and `Community Notebooks`) & **Explore Courses = Pure Official Courses Catalog** (`All Courses | M.Tech / M.E. First Semester | B.Tech | GATE & ESE` filter chips, `CSME 101A–104A` clearly labeled `M.Tech / M.E. Sem 1`, clean course cards w/ `View Course →` & `Enroll Free →`, zero `0 forks`/`0 sources`). All 5 PHP/Blade `php -l` clean & views cleared.
+- **Modified:** `app/Http/Controllers/CourseController.php`, `resources/views/courses/explore.blade.php`, `resources/views/dashboard.blade.php`, `resources/views/layouts/app-notebook.blade.php`, `resources/views/study/workspace.blade.php`.
+- **Next Pending:** Hard-refresh `/explore` & `/dashboard`, then redeploy latest commit on Render.com.
 - **Ports:** Laravel `http://127.0.0.1:8082` | Python FastAPI `http://127.0.0.1:8001`.

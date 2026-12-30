@@ -212,15 +212,11 @@
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <form method="POST" action="{{ route('courses.visibility', $course) }}">
-                        @csrf
-                        @method('PATCH')
-                        <button type="submit"
-                                class="nb-vis-pill {{ $course->isPublic() ? 'nb-vis-pill--public' : '' }}"
-                                title="Click to toggle Public / Private">
-                            {{ $course->isPublic() ? 'Public' : 'Share' }}
-                        </button>
-                    </form>
+                    @if ($course->is_official)
+                        <a href="{{ route('courses.show', $course) }}" class="nb-btn nb-btn--sm rounded-full">Course View</a>
+                    @else
+                        <span class="nb-badge nb-badge--muted">Private Notebook</span>
+                    @endif
                     <button x-show="centerMode === 'chat' && chatMessages.length > 0"
                             x-cloak
                             type="button"

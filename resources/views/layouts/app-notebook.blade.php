@@ -109,15 +109,6 @@
                     <span class="nb-sidebar-label">AI Mentor</span>
                 </a>
 
-                <a href="{{ route('dashboard', ['tab' => 'saved']) }}"
-                   class="nb-nav-item {{ request()->routeIs('dashboard') && request()->query('tab') === 'saved' ? 'is-active' : '' }}"
-                   title="Saved & Forked">
-                    <span class="nb-nav-icon" aria-hidden="true">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-                    </span>
-                    <span class="nb-sidebar-label">Saved / Forked</span>
-                </a>
-
                 <p class="nb-sidebar__section-label nb-sidebar-label">Account</p>
 
                 <a href="{{ route('contexts.index') }}"

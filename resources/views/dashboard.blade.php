@@ -101,16 +101,14 @@
                 </section>
             @endif
 
-            {{-- My Notebooks / Saved Section --}}
+            {{-- Private Personal Notebooks Section --}}
             <section class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-base font-extrabold text-[#2E3856]">
-                        {{ $activeTab === 'saved' ? 'Forked from Community' : 'Your Notebooks' }}
-                    </h2>
-                    <div class="nb-pill-tabs" role="tablist" aria-label="Filter notebooks">
-                        <a href="{{ route('dashboard') }}" class="nb-pill-tab {{ $activeTab === 'all' ? 'is-active' : '' }}">All</a>
-                        <a href="{{ route('dashboard', ['tab' => 'saved']) }}" class="nb-pill-tab {{ $activeTab === 'saved' ? 'is-active' : '' }}">Saved / Forked</a>
+                    <div>
+                        <h2 class="text-base font-extrabold text-[#2E3856]">My Personal Notebooks</h2>
+                        <p class="text-xs text-[#7A849E]">100% private — only visible to you.</p>
                     </div>
+                    <span class="nb-badge nb-badge--muted">Private</span>
                 </div>
 
                 <div class="nb-focus-cards">
@@ -154,30 +152,14 @@
                             <div class="space-y-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="nb-badge">{{ $course->goal_type_label }}</span>
-                                    <form method="POST" action="{{ route('courses.visibility', $course) }}">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit"
-                                                class="nb-vis-pill {{ $course->isPublic() ? 'nb-vis-pill--public' : '' }}"
-                                                title="Toggle Public / Private">
-                                            {{ $course->isPublic() ? 'Public' : 'Private' }}
-                                        </button>
-                                    </form>
+                                    <span class="nb-badge nb-badge--muted">Private</span>
                                 </div>
 
                                 <div>
                                     <h3 class="text-base font-bold text-[#2E3856] leading-snug">{{ $course->title }}</h3>
                                     <p class="text-xs text-[#7A849E] mt-1">
                                         {{ $masteredTopics }}/{{ $totalTopics }} topics · {{ (int) ($course->sources_count ?? 0) }} sources
-                                        @if ($course->forks_count > 0)
-                                            · {{ $course->forks_count }} forks
-                                        @endif
                                     </p>
-                                    @if ($course->forkedFrom)
-                                        <p class="text-[11px] font-semibold text-[#4255FF] mt-1 truncate">
-                                            Forked from {{ $course->forkedFrom->title }}
-                                        </p>
-                                    @endif
                                 </div>
 
                                 <div>
@@ -204,44 +186,38 @@
                 </div>
             </section>
 
-            {{-- Trending Public Notebooks --}}
-            @if ($activeTab === 'all' && $trendingPublic->isNotEmpty())
+            {{-- Official Courses for Everyone --}}
+            @if ($trendingPublic->isNotEmpty())
                 <section class="space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-base font-extrabold text-[#2E3856]">Trending Public Notebooks</h2>
-                        <a href="{{ route('courses.explore') }}" class="text-xs font-bold text-[#4255FF] hover:underline">Explore all →</a>
+                        <div>
+                            <h2 class="text-base font-extrabold text-[#2E3856]">Official Courses</h2>
+                            <p class="text-xs text-[#7A849E]">Structured courses open to every student.</p>
+                        </div>
+                        <a href="{{ route('courses.explore') }}" class="text-xs font-bold text-[#4255FF] hover:underline">Explore all courses →</a>
                     </div>
                     <div class="nb-focus-cards">
-                        @foreach ($trendingPublic as $pub)
+                        @foreach ($trendingPublic->where('is_official', true) as $pub)
+                            @php
+                                $pubBadge = str_contains($pub->title, 'CSME') ? 'M.Tech / M.E. Sem 1' : $pub->goal_type_label;
+                            @endphp
                             <article class="nb-card">
                                 <div class="space-y-2.5">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="nb-badge">{{ $pub->goal_type_label }}</span>
-                                        <span class="nb-vis-pill nb-vis-pill--public">Public</span>
+                                        <span class="nb-badge">{{ $pubBadge }}</span>
+                                        <span class="nb-vis-pill nb-vis-pill--public">{{ $pub->price_inr > 0 ? '₹' . number_format($pub->price_inr) : 'Free' }}</span>
                                     </div>
                                     <div>
                                         <h3 class="text-base font-bold text-[#2E3856] leading-snug">{{ $pub->title }}</h3>
-                                        <p class="text-xs text-[#7A849E] mt-1">by <strong class="text-[#586380]">{{ $pub->user?->name ?? 'Student' }}</strong></p>
-                                    </div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        <span class="nb-badge nb-badge--muted">{{ (int) $pub->topics_count }} topics</span>
-                                        <span class="nb-badge nb-badge--muted">{{ (int) $pub->sources_count }} sources</span>
-                                        <span class="nb-badge nb-badge--muted">{{ (int) $pub->forks_count }} forks</span>
+                                        <p class="text-xs text-[#7A849E] mt-1">{{ (int) $pub->topics_count }} lessons · {{ $pub->level ?? 'Beginner' }}</p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 pt-3 border-t border-[#EDF0F7]">
                                     <a href="{{ route('courses.show', $pub) }}" class="nb-btn nb-btn--sm rounded-full flex-1 justify-center">View Course →</a>
-                                    @if ($pub->is_official)
-                                        <form method="POST" action="{{ route('courses.enroll', $pub) }}" class="flex-1">
-                                            @csrf
-                                            <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Enroll Free</button>
-                                        </form>
-                                    @else
-                                        <form method="POST" action="{{ route('courses.fork', $pub) }}" class="flex-1">
-                                            @csrf
-                                            <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Fork</button>
-                                        </form>
-                                    @endif
+                                    <form method="POST" action="{{ route('courses.enroll', $pub) }}" class="flex-1">
+                                        @csrf
+                                        <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full w-full">Enroll Free</button>
+                                    </form>
                                 </div>
                             </article>
                         @endforeach
