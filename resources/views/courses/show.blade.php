@@ -1,5 +1,5 @@
 {{-- START: courses/show.blade.php - Dedicated Traditional Course Details & Curriculum Landing Page (Udemy/Coursera/PW style, Light + Dark Mode) --}}
-@extends(auth()->check() ? 'layouts.app-notebook' : 'layouts.public', auth()->check() ? ['switcherCourses' => $switcherCourses] : [])
+@extends(auth()->check() ? 'layouts.app-notebook' : 'layouts.public', auth()->check() ? ['switcherCourses' => $switcherCourses, 'hideSidebar' => true] : [])
 
 @section('title', $course->title . ' — Mudgal-Study')
 
@@ -15,7 +15,32 @@
     $moduleCount = max(1, $groupedUnits->count());
 @endphp
 
-<main class="nb-dash space-y-6">
+<main class="nb-dash space-y-6"
+      x-data="{
+          previewOpen: false,
+          previewTitle: '',
+          previewEmbed: '',
+          previewSummary: '',
+          openPreview(title, embed, summary) {
+              this.previewTitle = title;
+              this.previewEmbed = embed;
+              this.previewSummary = summary;
+              this.previewOpen = true;
+          },
+          closePreview() {
+              this.previewOpen = false;
+              this.previewEmbed = '';
+          },
+          highlightEnroll() {
+              const card = document.getElementById('course-enroll-card');
+              if (card) {
+                  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  card.classList.add('ring-2', 'ring-[#4255FF]');
+                  window.setTimeout(() => card.classList.remove('ring-2', 'ring-[#4255FF]'), 1400);
+              }
+          }
+      }"
+      @keydown.escape.window="closePreview()">
     @if (session('status'))
         <div class="nb-alert nb-alert--success">{{ session('status') }}</div>
     @endif
@@ -109,28 +134,59 @@
 
                         <div x-show="open">
                             @foreach ($unitTopics as $lesson)
-                                @php $canOpen = $isOwner || $isEnrolled; @endphp
+                                @php
+                                    $canOpen = $isOwner || $isEnrolled;
+                                    $isFirstPreview = $loop->parent->first && $loop->first;
+                                    $previewSnippet = \Illuminate\Support\Str::limit(strip_tags(preg_replace('/[#*_`>|]+/', ' ', (string) $lesson->lesson_content)), 260);
+                                @endphp
                                 @if ($canOpen)
                                     <a href="{{ route('courses.learn', ['course' => $course, 'topic' => $lesson->id]) }}" class="nb-lesson-row no-underline">
-                                @else
-                                    <div class="nb-lesson-row cursor-default">
-                                @endif
-                                    <span class="nb-status-circle {{ $lesson->status === 'mastered' ? 'is-done' : ($lesson->status === 'in_progress' ? 'is-progress' : '') }}">
-                                        {{ $lesson->status === 'mastered' ? '✓' : $loop->iteration }}
-                                    </span>
-                                    <div class="min-w-0 flex-1">
-                                        <p class="text-sm font-semibold">{{ $lesson->topic_title }}</p>
-                                        <p class="text-[11px] opacity-65">
-                                            @if ($lesson->video_url) Video lecture @else Lesson notes @endif
-                                            @if ($lesson->notes_pdf_path) · PDF Notes @endif
-                                            @if ($lesson->duration_minutes) · {{ $lesson->duration_minutes }} min @endif
-                                        </p>
-                                    </div>
-                                    <span class="nb-badge nb-badge--{{ $lesson->priority }} shrink-0">{{ ucfirst($lesson->priority) }}</span>
-                                @if ($canOpen)
+                                        <span class="nb-status-circle {{ $lesson->status === 'mastered' ? 'is-done' : ($lesson->status === 'in_progress' ? 'is-progress' : '') }}">
+                                            {{ $lesson->status === 'mastered' ? '✓' : $loop->iteration }}
+                                        </span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="text-sm font-semibold">{{ $lesson->topic_title }}</p>
+                                            <p class="text-[11px] opacity-65">
+                                                @if ($lesson->video_url) Video lecture @else Lesson notes @endif
+                                                @if ($lesson->notes_pdf_path) · PDF Notes @endif
+                                                @if ($lesson->duration_minutes) · {{ $lesson->duration_minutes }} min @endif
+                                            </p>
+                                        </div>
+                                        <span class="nb-badge shrink-0">Watch →</span>
                                     </a>
+                                @elseif ($isFirstPreview)
+                                    <button type="button"
+                                            class="nb-lesson-row w-full text-left"
+                                            @click="openPreview(@js($lesson->topic_title), @js($lesson->youtube_embed_url ?? ''), @js($previewSnippet))">
+                                        <span class="nb-status-circle is-progress">
+                                            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                                        </span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="text-sm font-semibold">{{ $lesson->topic_title }}</p>
+                                            <p class="text-[11px] opacity-65">
+                                                @if ($lesson->video_url) Video lecture @else Lesson notes @endif
+                                                @if ($lesson->duration_minutes) · {{ $lesson->duration_minutes }} min @endif
+                                            </p>
+                                        </div>
+                                        <span class="nb-badge shrink-0">▶ Free Preview</span>
+                                    </button>
                                 @else
-                                    </div>
+                                    <button type="button"
+                                            class="nb-lesson-row w-full text-left opacity-80 hover:opacity-100"
+                                            @click="highlightEnroll()">
+                                        <span class="nb-status-circle">
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                        </span>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="text-sm font-semibold">{{ $lesson->topic_title }}</p>
+                                            <p class="text-[11px] opacity-65">
+                                                @if ($lesson->video_url) Video lecture @else Lesson notes @endif
+                                                @if ($lesson->notes_pdf_path) · PDF Notes @endif
+                                                @if ($lesson->duration_minutes) · {{ $lesson->duration_minutes }} min @endif
+                                            </p>
+                                        </div>
+                                        <span class="nb-badge nb-badge--muted shrink-0">Enroll to unlock</span>
+                                    </button>
                                 @endif
                             @endforeach
                         </div>
@@ -143,7 +199,7 @@
 
         {{-- RIGHT COLUMN: Sticky Enrollment / Continue Card --}}
         <aside class="cr-detail-aside space-y-4">
-            <div class="nb-overview-card space-y-4">
+            <div id="course-enroll-card" class="nb-overview-card space-y-4 transition">
                 <div class="flex items-baseline justify-between gap-2">
                     <span class="text-2xl font-extrabold">{{ $course->price_inr > 0 ? '₹' . number_format($course->price_inr) : 'Free' }}</span>
                     <span class="nb-badge nb-badge--muted">{{ $course->level ?? 'Beginner' }}</span>
@@ -196,6 +252,45 @@
                 </div>
             </div>
         </aside>
+    </div>
+
+    {{-- In-Page Free Preview Modal (Lesson 1) --}}
+    <div x-show="previewOpen" x-cloak class="nb-modal-backdrop" @click.self="closePreview()">
+        <div class="nb-modal max-w-3xl w-full space-y-4" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+            <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <span class="nb-badge mb-1 inline-flex">Free Preview · Lesson 1</span>
+                    <h2 id="preview-modal-title" class="text-lg font-extrabold leading-snug" x-text="previewTitle"></h2>
+                </div>
+                <button type="button" class="nb-btn nb-btn--sm rounded-full shrink-0" @click="closePreview()">Close</button>
+            </div>
+
+            <template x-if="previewEmbed">
+                <div class="aspect-video w-full overflow-hidden rounded-xl border border-[#E2E7F0] bg-[#18191C]">
+                    <iframe :src="previewEmbed"
+                            class="w-full h-full border-0"
+                            title="Free preview lecture"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                </div>
+            </template>
+
+            <template x-if="previewSummary">
+                <p class="text-sm opacity-80 leading-relaxed" x-text="previewSummary"></p>
+            </template>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-[#EDF0F7]">
+                <button type="button" class="nb-btn nb-btn--sm rounded-full" @click="closePreview()">Keep Browsing</button>
+                @auth
+                    <form method="POST" action="{{ route('courses.enroll', $course) }}">
+                        @csrf
+                        <button type="submit" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-5">Enroll Free to Unlock All Lessons →</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="nb-btn nb-btn--primary nb-btn--sm rounded-full px-5">Sign in &amp; Enroll Free →</a>
+                @endauth
+            </div>
+        </div>
     </div>
 </main>
 
